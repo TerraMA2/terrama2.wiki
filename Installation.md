@@ -69,7 +69,7 @@ make -j 4
 sudo make install
 ```
 
-obs: replace `TERRALIB-PATH` with your `terralib` path
+obs: replace `TERRALIB-PATH` with your `terralib` install path (`/opt/terraliv/5.x.x/` by default)
 
 ## Configuring
 
