@@ -63,7 +63,8 @@ ToDo
 To compile the **TerraMA2** create a `TERRAMA2-BUILD` folder and execute the commands:
 ```bash
 cd TERRAMA2-BUILD
-cmake -G "Unix Makefiles" -DCMAKE_BUILD_TYPE:STRING="Release" CMAKE_INSTALL_RPATH:PATH="TERRALIB-PATH/3rdparty/lib;/opt/terrama2/4.0.0/lib" -DCMAKE_INSTALL_PREFIX:PATH="/opt/terrama2/4.0.0/" -DCMAKE_PREFIX_PATH:PATH="/opt/terralib/5.2.1/;/opt/terralib/5.2.1/3rdparty" TERRAMA2-SRC/build/cmake
+cmake -G "Unix Makefiles" -DCMAKE_BUILD_TYPE:STRING="Release" -DCMAKE_INSTALL_RPATH:PATH="TERRALIB-PATH/3rdparty/lib;/opt/terrama2/4.0.0/lib" -DCMAKE_SKIP_BUILD_RPATH:BOOL="OFF" -D
+CMAKE_BUILD_WITH_INSTALL_RPATH:BOOL="OFF" -DCMAKE_INSTALL_RPATH_USE_LINK_PATH:BOOL="ON" -DCMAKE_INSTALL_PREFIX:PATH="/opt/terrama2/4.0.0/" -DCMAKE_PREFIX_PATH:PATH="/opt/terralib/5.2.1/;/opt/terralib/5.2.1/3rdparty" TERRAMA2-SRC/build/cmake
 make -j 4
 sudo make install
 ```
