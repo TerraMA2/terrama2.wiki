@@ -69,6 +69,8 @@ make -j 4
 sudo make install
 ```
 
+obs: replace `TERRALIB-PATH` with your `terralib` path
+
 ## Configuring
 
 ### PostgreSQL
