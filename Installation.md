@@ -29,7 +29,7 @@ Clone [TerraMA2](https://github.com/TerraMA2/terrama2.git) or download the lates
   cd TERRAMA2-SRC/packages/debian-package/
   sudo apt install doxygen graphviz gnutls-bin gsasl libghc-gsasl-dev libgnutls-dev libssl-dev debhelper devscripts
   ./deb-vmime.sh
-  sudo dpkg -i terrama2-vmime_1.0.0_amd64.deb
+  sudo dpkg -i terrama2-vmime_0.9.2-ubuntu16.04_amd64.deb
   sudo apt install -f
   ```
 
