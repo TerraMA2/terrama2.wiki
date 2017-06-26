@@ -27,7 +27,7 @@ Clone [TerraMA2](https://github.com/TerraMA2/terrama2.git) or download the lates
   Download [VMime 0.9.2](https://github.com/kisli/vmime/archive/v0.9.2.tar.gz) to `TERRAMA2-SRC/packages/debian-package/` and run the commands:
   ```bash
   cd TERRAMA2-SRC/packages/debian-package/
-  sudo apt install doxygen graphviz gnutls-bin gsasl libghc-gsasl-dev libgnutls-dev libssl-dev
+  sudo apt install doxygen graphviz gnutls-bin gsasl libghc-gsasl-dev libgnutls-dev libssl-dev debhelper devscripts
   ./deb-vmime.sh
   sudo dpkg -i terrama2-vmime_1.0.0_amd64.deb
   sudo apt install -f
