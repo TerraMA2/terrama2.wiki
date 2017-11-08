@@ -46,12 +46,12 @@ Clone [TerraMA2](https://github.com/TerraMA2/terrama2.git) or download the lates
 
   - **Ubuntu 14.04**
   ```bash
-  sudo apt-get install curl git cmake build-essential libcurl3-dev libpython2.7-dev libquazip0-dev libproj-dev libgeos++-dev libxerces-c-dev screen postgresql-9.3-postgis-2.1
+  sudo apt-get install curl git cmake build-essential libcurl3-dev libpython2.7-dev libquazip0-dev screen postgresql-9.3-postgis-2.1 gdal-bin
   ```
 
   - **Ubuntu 16.04**
   ```bash
-  sudo apt-get install curl git cmake build-essential libcurl3-dev libpython2.7-dev libquazip-dev libproj-dev libgeos++-dev libxerces-c-dev screen postgresql-9.5-postgis-2.2
+  sudo apt-get install curl git cmake build-essential libcurl3-dev libpython2.7-dev libquazip-dev screen postgresql-9.5-postgis-2.2 gdal-bin
   ```
 
 ### GMock (Optional)
