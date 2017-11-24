@@ -62,11 +62,11 @@ ToDo
 
 To compile the **TerraMA2** create a `TERRAMA2_BUILD_PATH` folder and replace the following variables:
 ```
-TERRAMA2_BUILD_PATH
-TERRAMA2_SRC_PATH
-TERRAMA2_INSTALL_PATH
-TERRAMA2_LIB_PATH
-TERRALIB_PATH
+TERRAMA2_BUILD_PATH = Build path of the TerraMA2
+TERRAMA2_SRC_PATH = Source path of the TerraMA2
+TERRAMA2_INSTALL_PATH = Install path of the TerraMA2
+TERRAMA2_LIB_PATH = Libraries path of the TerraMA2
+TERRALIB_PATH = Terralib path
 ```
 
 then execute the commands:
