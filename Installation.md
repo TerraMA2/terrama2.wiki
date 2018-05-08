@@ -15,7 +15,7 @@ Clone [TerraMA2](https://github.com/TerraMA2/terrama2.git) or download the lates
 ## Dependencies
 
 ### Terralib
-  Download [Terralib 5.2.2](http://www.dpi.inpe.br/terralib5/wiki/doku.php?id=wiki:downloads),
+  Download [Terralib 5.3.1](http://www.dpi.inpe.br/terralib5/wiki/doku.php?id=wiki:downloads),
   unpack the `.tar.gz` package and run the `install.sh`.
   ```bash
   ./install.sh
