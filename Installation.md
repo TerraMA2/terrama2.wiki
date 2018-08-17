@@ -37,7 +37,7 @@ Clone [TerraMA2](https://github.com/TerraMA2/terrama2.git) or download the lates
   The [NodeJs](https://nodejs.org/) can be installed with the commands:
 
   ```bash
-  curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -
+  curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -
   sudo apt-get install -y nodejs
   ```
 
