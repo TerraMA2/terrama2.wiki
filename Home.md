@@ -1,12 +1,9 @@
 # TerraMA²
 
-[![Build Status](http://www.dpi.inpe.br/jenkins/view/TerraMA%C2%B2/job/terrama2-build-master/badge/icon)](http://www.dpi.inpe.br/jenkins/view/TerraMA%C2%B2/job/terrama2-build-master/)
+Repository Health  | Status
+------------------ | -----------------------------------------------------------------
+ Build             | [![Build Status](http://www.dpi.inpe.br/jenkins/view/TerraMA%C2%B2/job/terrama2-build-master/badge/icon)](http://www.dpi.inpe.br/jenkins/view/TerraMA%C2%B2/job/terrama2-build-master/)
 
-**NOTE:**
-* **Until we reach version 4.0.0 this codebase will be unstable and not fully operational.**
-* **TerraMA² is under active development. We are preparing this site to host it!**
-* **If you want to try the old version, please, look at http://www.dpi.inpe.br/terrama2.**
-* **If you have any question, please, send us an e-mail at: terrama2-team@dpi.inpe.br.**
 
 TerraMA² is a free and open source computational platform for early warning systems.
 
@@ -19,3 +16,4 @@ It takes advantage of the datasets available on the Internet to have access to r
 Besides that, it provides support for building models to several application domains through scriptable languages.
 
 The computational platform is based on a service-oriented architecture, which is open and provides the technological infrastructure required to develop and implement operating systems to monitor early warnings of environmental risks.
+
