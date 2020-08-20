@@ -1,6 +1,6 @@
 # TerraMA² build instructions on Ubuntu 16.04
 
-Use the following script to build it automatically: [terrama2-ubuntu-16-04-config.sh](install/terrama2-ubuntu-16-04-config.sh).
+Use the following script to build it automatically: [terrama2-ubuntu-16-04-config.sh](https://github.com/TerraMA2/terrama2/blob/b4.1.1/install/terrama2-ubuntu-16-04-config.sh).
 
 ## Dependencies
 
