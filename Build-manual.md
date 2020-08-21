@@ -1,5 +1,3 @@
-Para configurar o ambiente de desenvolvimento do sistema siga os passos a abaixo. Caso não queira configurar manualmente utilize o seguinte script: [terrama2-ubuntu-16-04-config.sh](https://github.com/TerraMA2/terrama2/blob/b4.1.1/install/terrama2-ubuntu-16-04-config.sh)
-
 # Dependências
 
 ## Bibliotecas
