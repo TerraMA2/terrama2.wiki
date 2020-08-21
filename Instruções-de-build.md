@@ -8,7 +8,7 @@ Para configurar o ambiente de desenvolvimento do sistema siga os passos a abaixo
 sudo apt-get install -y curl libcurl3-dev doxygen git build-essential unzip locales supervisor libpython2.7-dev libproj-dev libgeos++-dev libssl-dev libxerces-c-dev screen graphviz gnutls-bin gsasl libgsasl7 libghc-gsasl-dev libgnutls-dev zlib1g-dev debhelper devscripts ssh openssh-server libpq-dev openjdk-8-jdk python-psycopg2
 ```
 
-### CMake
+### CMake 3.11.4
 
 ```bash
 wget -c https://github.com/Kitware/CMake/releases/download/v3.11.4/cmake-3.11.4-Linux-x86_64.sh
@@ -17,7 +17,7 @@ sudo ./cmake-3.11.4-Linux-x86_64.sh --skip-license --exclude-subdir --prefix=/us
 rm -f cmake-3.11.4-Linux-x86_64.sh
 ```
 
-### PostgreSQL
+### PostgreSQL 11
 
 ```bash
 sudo touch /etc/apt/sources.list.d/pgdg.list
@@ -27,7 +27,7 @@ sudo apt-get update
 sudo apt-get install -y postgresql-11-postgis-2.5 postgis postgresql-server-dev-11 pgadmin4
 ```
 
-### Nodejs
+### Nodejs 8
 
 ```bash
 curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -
@@ -50,11 +50,13 @@ rm -f microsoft.gpg
 sudo apt-get install code
 ```
 
-### Terralib
+### Terralib 5.4.5
 
-Siga os passos a seguir para instalar a Terralib: [Build da Terralib](https://github.com/TerraMA2/terrama2/wiki/Build-instructions#Build da Terralib)
+[Passos para instalação da Terralib](https://github.com/TerraMA2/terrama2/wiki/Build-instructions#build-da-terralib).
 
 ## Diretórios
+
+Crie os seguintes diretórios para armazenar o código fonte e dependências do TerraMA².
 
 ```bash
 mkdir -p /home/$USER/mydevel/terrama2
@@ -64,13 +66,7 @@ mkdir -p /home/$USER/mydevel/terrama2/mylibs
 mkdir -p /home/$USER/mydevel/terrama2/codebase
 ```
 
-## Build da Terralib
-
-Siga os passos a seguir para configurar a Terralib. Para maiores informações, acesse [Build and install TerraLib Package](http://www.dpi.inpe.br/terralib5/wiki/doku.php?id=wiki:documentation:devguide#downloading_the_source_code_and_building_instructions):
-
-### Diretórios
-
-Create Terralib directories inside terrama2 folder.
+Crie os seguintes diretórios para armazenar o código fonte e dependências da Terralib.
 
 ```bash
 mkdir -p /home/$USER/mydevel/terrama2/terralib
@@ -80,23 +76,27 @@ mkdir -p /home/$USER/mydevel/terrama2/terralib/mylibs
 mkdir -p /home/$USER/mydevel/terrama2/terralib/codebase
 ```
 
-### Cloning Terralib codebase
+## Build da Terralib
 
-Clone the source code inside codebase folder.
+Siga os passos a seguir para configurar a Terralib. Para maiores informações, acesse [Build and install TerraLib Package](http://www.dpi.inpe.br/terralib5/wiki/doku.php?id=wiki:documentation:devguide#downloading_the_source_code_and_building_instructions):
+
+### Clone do código da Terralib
+
+Faça o `git clone` do repositório da Terralib na pasta `terralib/codebase`
 
 ```bash
 cd /home/$USER/mydevel/terrama2/terralib/codebase
 GIT_SSL_NO_VERIFY=false git clone -o upstream -b 5.4.5 https://gitlab.dpi.inpe.br/terralib/terralib.git .
 ```
 
-### Download and compile Terralib dependencies
+### Download e compilação das dependências da Terralib
 
 ```bash
 cd /home/$USER/mydevel/terrama2/terralib/3rdparty
 wget -c http://www.dpi.inpe.br/terralib5-devel/3rdparty/src/terralib-3rdparty-linux-ubuntu-16.04.tar.gz TERRALIB_DEPENDENCIES_DIR="/home/$USER/mydevel/terrama2/mylibs" /home/$USER/mydevel/terrama2/terralib/codebase/install/install-3rdparty-linux-ubuntu-16.04.sh
 ```
 
-### Compiling Terralib
+### Compilação da Terralib
 
 ```bash
 cd /home/$USER/mydevel/terrama2/terralib/build
