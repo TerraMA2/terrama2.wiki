@@ -182,7 +182,7 @@ cd /home/$USER/mydevel/terrama2/codebase/webapp/
 grunt
 ```
 
-## Arquivos de configuração
+### Arquivos de configuração
 
 ```bash
 cd /home/$USER/mydevel/terrama2/codebase/webapp/config
@@ -222,7 +222,7 @@ cd /home/$USER/mydevel/terrama2/codebase/webmonitor/
 grunt
 ```
 
-## Arquivos de configuração
+### Arquivos de configuração
 
 ```bash
 cd /home/$USER/mydevel/terrama2/codebase/webmonitor/config
