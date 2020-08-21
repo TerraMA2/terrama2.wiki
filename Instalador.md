@@ -1,1 +1,1 @@
-# Instalando usando pacote instalador
+# Instalando usando pacote de instalação
