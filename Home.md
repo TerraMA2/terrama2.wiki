@@ -8,3 +8,4 @@ A plataforma computacional **TerraMA²** foi planejada dentro da linha de produt
 
 Estas aplicações necessitam de plataformas que possam integrar serviços geográficos e modelagem, com base de acesso em tempo-real a dados geo-ambientais (meteorológicos, climáticos, atmosféricos, hidrológicos, geotécnicos, sócio-demográficos, etc.) disponíveis em qualquer servidor conectado a internet, e que podem ser lidos, processados e aplicados a diversos usos. Portanto, a plataforma TerraMA² é um sistema computacional, baseado em uma arquitetura de serviços, aberta, que provê a infraestrutura tecnológica necessária ao desenvolvimento de sistemas operacionais para monitoramento de alertas de riscos ambientais.
 
+[Saiba mais](http://www.terrama2.dpi.inpe.br/sobre)
