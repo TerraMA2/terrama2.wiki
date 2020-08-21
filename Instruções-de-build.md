@@ -1,16 +1,14 @@
-# TerraMA² build instructions on Ubuntu 16.04
+# Instruções de build no Ubuntu 16.04
 
-Use the following script to build it automatically: [terrama2-ubuntu-16-04-config.sh](https://github.com/TerraMA2/terrama2/blob/b4.1.1/install/terrama2-ubuntu-16-04-config.sh).
+Para configurar o ambiente de desenvolvimento do sistema siga os passos a abaixo. Caso não queira configurar manualmente utilize o seguinte script: [terrama2-ubuntu-16-04-config.sh](https://github.com/TerraMA2/terrama2/blob/b4.1.1/install/terrama2-ubuntu-16-04-config.sh)
 
-## Dependencies
-
-First of all make sure that your machine has the following installed requirements, before proceeding:
+## Dependências
 
 ```bash
 sudo apt-get install -y curl libcurl3-dev doxygen git build-essential unzip locales supervisor libpython2.7-dev libproj-dev libgeos++-dev libssl-dev libxerces-c-dev screen graphviz gnutls-bin gsasl libgsasl7 libghc-gsasl-dev libgnutls-dev zlib1g-dev debhelper devscripts ssh openssh-server libpq-dev openjdk-8-jdk python-psycopg2
 ```
 
-### Installing CMake
+### CMake
 
 ```bash
 wget -c https://github.com/Kitware/CMake/releases/download/v3.11.4/cmake-3.11.4-Linux-x86_64.sh
@@ -19,7 +17,7 @@ sudo ./cmake-3.11.4-Linux-x86_64.sh --skip-license --exclude-subdir --prefix=/us
 rm -f cmake-3.11.4-Linux-x86_64.sh
 ```
 
-### Installing PostgreSQL
+### PostgreSQL
 
 ```bash
 sudo touch /etc/apt/sources.list.d/pgdg.list
@@ -29,20 +27,20 @@ sudo apt-get update
 sudo apt-get install -y postgresql-11-postgis-2.5 postgis postgresql-server-dev-11 pgadmin4
 ```
 
-### Installing Nodejs
+### Nodejs
 
 ```bash
 curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -
 sudo apt-get -y install nodejs
 ```
 
-### Installing QtCreator
+### QtCreator
 
 ```bash
 sudo apt-get -y install qtcreator
 ```
 
-### Installing VSCode
+### VSCode
 
 ```bash
 curl https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > microsoft.gpg
@@ -52,7 +50,11 @@ rm -f microsoft.gpg
 sudo apt-get install code
 ```
 
-## Creating TerraMA² directories
+### Terralib
+
+Siga os passos a seguir para instalar a Terralib: [Build da Terralib](https://github.com/TerraMA2/terrama2/wiki/Build-instructions#Build da Terralib)
+
+## Diretórios
 
 ```bash
 mkdir -p /home/$USER/mydevel/terrama2
@@ -62,11 +64,11 @@ mkdir -p /home/$USER/mydevel/terrama2/mylibs
 mkdir -p /home/$USER/mydevel/terrama2/codebase
 ```
 
-## Building Terralib
+## Build da Terralib
 
-You must build and install Terralib package required by TerraMA². Follow the next steps to do so. For more information access this link: [Build and install TerraLib Package](http://www.dpi.inpe.br/terralib5/wiki/doku.php?id=wiki:documentation:devguide#downloading_the_source_code_and_building_instructions).
+Siga os passos a seguir para configurar a Terralib. Para maiores informações, acesse [Build and install TerraLib Package](http://www.dpi.inpe.br/terralib5/wiki/doku.php?id=wiki:documentation:devguide#downloading_the_source_code_and_building_instructions):
 
-### Creating directories
+### Diretórios
 
 Create Terralib directories inside terrama2 folder.
 
