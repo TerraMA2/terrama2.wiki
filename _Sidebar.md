@@ -5,4 +5,4 @@
   * [**Produção**](https://github.com/TerraMA2/terrama2/wiki/Instala%C3%A7%C3%A3o-via-Docker)
 * [**Build**](https://github.com/TerraMA2/terrama2/wiki/Build)
   * [**Manual**](https://github.com/TerraMA2/terrama2/wiki/Manual)
-  * [**Via script**](https://github.com/TerraMA2/terrama2/wiki/Via-script)
+  * [**Via script**](https://github.com/TerraMA2/terrama2/wiki/Build-via-script)
