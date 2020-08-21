@@ -1,1 +1,3 @@
-O ambiente de desenvolvimento do TerraMA² pode ser configurado de duas formas: manualmente ou via script. Para configurar manualmente, siga os passos do link: [https://github.com/TerraMA2/terrama2/wiki/Build-manual](https://github.com/TerraMA2/terrama2/wiki/Build-manual). Para a configuração via script siga os passos do link: [https://github.com/TerraMA2/terrama2/wiki/Build-manual](https://github.com/TerraMA2/terrama2/wiki/Build-manual)
+O ambiente de desenvolvimento do TerraMA² pode ser configurado de duas formas: manualmente ou via script. 
+* [Manual](https://github.com/TerraMA2/terrama2/wiki/Build-manual). 
+* [Via script](https://github.com/TerraMA2/terrama2/wiki/Build-manual)
