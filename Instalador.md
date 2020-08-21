@@ -1,3 +1,5 @@
+# Instalação utilizando o instalador do TerraMA²
+
 Para instalar o TerraMA² usando o instalador siga os passos a seguir:
 
 ## Download
@@ -21,4 +23,5 @@ cd terrama2-4.1.0-ubuntu-16.04/
 ./install.sh
 ```
 
-O script `install.sh` irá instalar o TerraMA² e todas a dependências incluindo a Terralib.
+O script `install.sh` irá instalar o TerraMA² e todas a dependências incluindo a Terralib. 
+Os aplicativos web e o `Geoserver` são iniciados automaticamente com a inicialização do sistema operacional utilizando a ferramenta [PM2](https://pm2.keymetrics.io/).
