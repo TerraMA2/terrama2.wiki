@@ -23,5 +23,10 @@ cd terrama2-4.1.0-ubuntu-16.04/
 ./install.sh
 ```
 
-O script `install.sh` irá instalar o TerraMA² e todas a dependências incluindo a Terralib. 
+O script `install.sh` irá instalar o TerraMA² e todas a dependências incluindo a Terralib.
+
 Os aplicativos web e o `Geoserver` são iniciados automaticamente com a inicialização do sistema operacional utilizando a ferramenta [PM2](https://pm2.keymetrics.io/).
+
+Para roda-los abra o navegador e digite http://localhost:36000 para abrir o módulo de administração e http://localhost:36001 para abrir o módulo de monitoramento.
+
+Para mais informações sobre o uso do PM2 e a configuração dos aplicativos web [clique aqui](https://github.com/TerraMA2/terrama2/wiki/Guia-de-uso)
