@@ -1,14 +1,20 @@
-# Instruções de build no Ubuntu 16.04
-
 Para configurar o ambiente de desenvolvimento do sistema siga os passos a abaixo. Caso não queira configurar manualmente utilize o seguinte script: [terrama2-ubuntu-16-04-config.sh](https://github.com/TerraMA2/terrama2/blob/b4.1.1/install/terrama2-ubuntu-16-04-config.sh)
 
-## Dependências
+# Dependências
+
+## Bibliotecas
 
 ```bash
-sudo apt-get install -y curl libcurl3-dev doxygen git build-essential unzip locales supervisor libpython2.7-dev libproj-dev libgeos++-dev libssl-dev libxerces-c-dev screen graphviz gnutls-bin gsasl libgsasl7 libghc-gsasl-dev libgnutls-dev zlib1g-dev debhelper devscripts ssh openssh-server libpq-dev openjdk-8-jdk python-psycopg2
+sudo apt-get install -y curl libcurl3-dev doxygen build-essential unzip locales supervisor libpython2.7-dev libproj-dev libgeos++-dev libssl-dev libxerces-c-dev screen graphviz gnutls-bin gsasl libgsasl7 libghc-gsasl-dev libgnutls-dev zlib1g-dev debhelper devscripts ssh openssh-server libpq-dev openjdk-8-jdk python-psycopg2
 ```
 
-### CMake 3.11.4
+## GIT
+
+```
+sudo apt-get install -y git
+```
+
+## CMake 3.11.4
 
 ```bash
 wget -c https://github.com/Kitware/CMake/releases/download/v3.11.4/cmake-3.11.4-Linux-x86_64.sh
@@ -17,7 +23,7 @@ sudo ./cmake-3.11.4-Linux-x86_64.sh --skip-license --exclude-subdir --prefix=/us
 rm -f cmake-3.11.4-Linux-x86_64.sh
 ```
 
-### PostgreSQL 11
+## PostgreSQL 11
 
 ```bash
 sudo touch /etc/apt/sources.list.d/pgdg.list
@@ -27,20 +33,20 @@ sudo apt-get update
 sudo apt-get install -y postgresql-11-postgis-2.5 postgis postgresql-server-dev-11 pgadmin4
 ```
 
-### Nodejs 8
+## Nodejs 8
 
 ```bash
 curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -
 sudo apt-get -y install nodejs
 ```
 
-### QtCreator
+## QtCreator
 
 ```bash
 sudo apt-get -y install qtcreator
 ```
 
-### VSCode
+## VSCode
 
 ```bash
 curl https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > microsoft.gpg
@@ -50,11 +56,20 @@ rm -f microsoft.gpg
 sudo apt-get install code
 ```
 
-### Terralib 5.4.5
+## Geoserver 2.12.5
+
+```bash
+cd /home/${USER}
+wget -c https://ufpr.dl.sourceforge.net/project/geoserver/GeoServer/2.12.5/geoserver-2.12.5-bin.zip
+unzip geoserver-2.12.5-bin.zip
+rm -f geoserver-2.12.5-bin.zip
+```
+
+## Terralib 5.4.5
 
 [Passos para instalação da Terralib](https://github.com/TerraMA2/terrama2/wiki/Build-instructions#build-da-terralib).
 
-## Diretórios
+# Diretórios
 
 Crie os seguintes diretórios para armazenar o código fonte e dependências do TerraMA².
 
@@ -76,11 +91,11 @@ mkdir -p /home/$USER/mydevel/terrama2/terralib/mylibs
 mkdir -p /home/$USER/mydevel/terrama2/terralib/codebase
 ```
 
-## Build da Terralib
+# Build da Terralib
 
 Siga os passos a seguir para configurar a Terralib. Para maiores informações, acesse [Build and install TerraLib Package](http://www.dpi.inpe.br/terralib5/wiki/doku.php?id=wiki:documentation:devguide#downloading_the_source_code_and_building_instructions):
 
-### Clone do código da Terralib
+## Clone do código da Terralib
 
 Faça o `git clone` do repositório da Terralib na pasta `terralib/codebase`
 
@@ -89,14 +104,14 @@ cd /home/$USER/mydevel/terrama2/terralib/codebase
 GIT_SSL_NO_VERIFY=false git clone -o upstream -b 5.4.5 https://gitlab.dpi.inpe.br/terralib/terralib.git .
 ```
 
-### Download e compilação das dependências da Terralib
+## Download das dependências da Terralib
 
 ```bash
 cd /home/$USER/mydevel/terrama2/terralib/3rdparty
 wget -c http://www.dpi.inpe.br/terralib5-devel/3rdparty/src/terralib-3rdparty-linux-ubuntu-16.04.tar.gz TERRALIB_DEPENDENCIES_DIR="/home/$USER/mydevel/terrama2/mylibs" /home/$USER/mydevel/terrama2/terralib/codebase/install/install-3rdparty-linux-ubuntu-16.04.sh
 ```
 
-### Compilação da Terralib
+## Compilação da Terralib
 
 ```bash
 cd /home/$USER/mydevel/terrama2/terralib/build
@@ -109,22 +124,22 @@ cmake -G "CodeBlocks - Unix Makefiles" \
 make -j $(($(nproc)/2))
 ```
 
-## Building TerraMA²
+# Build do TerraMA²
 
-### Cloning TerraMA² codebase
+## Clone do código do TerraMA²
 
 ```bash
 git clone -b b4.1.1 -o upstream https://github.com/TerraMA2/terrama2.git /home/$USER/mydevel/terrama2/codebase
 ```
 
-### TerraMA² dependencies
+## Download das dependências do TerraMA²
 
 ```bash
 wget -c http://www.dpi.inpe.br/jenkins-data/terradocs/terrama2-3rdparty.zip
 unzip terrama2-3rdparty.zip
 ```
 
-### Compiling TerraMA²
+## Compilação do TerraMA²
 
 ```bash
 cd /home/$USER/mydevel/terrama2/build
@@ -149,23 +164,25 @@ cmake -G "CodeBlocks - Unix Makefiles" \
 make -j $(($(nproc)/2))
 ```
 
+# Configuração das aplicações web
+
 ## Webapp
 
-### Running npm
+### NPM
 
 ```bash
 cd /home/$USER/mydevel/terrama2/codebase/webapp/
 npm install
 ```
 
-### Running grunt
+### Grunt
 
 ```bash
 cd /home/$USER/mydevel/terrama2/codebase/webapp/
 grunt
 ```
 
-### Copying configuration files
+## Arquivos de configuração
 
 ```bash
 cd /home/$USER/mydevel/terrama2/codebase/webapp/config
@@ -173,50 +190,41 @@ cp db.json.example db.json
 cp settings.json.example settings.json
 ```
 
-## Configuring Webcomponents
+## Configuração do Webcomponents
 
-### Running npm
+### NPM
 
 ```bash
 cd /home/$USER/mydevel/terrama2/codebase/webcomponents/
 npm install
 ```
 
-### Running grunt
+### Grunt
 
 ```bash
 cd /home/$USER/mydevel/terrama2/codebase/webcomponents/
 grunt
 ```
 
-## Configuring Webmonitor
+## Configuração do Webmonitor
 
-### Running npm
+### NPM
 
 ```bash
 cd /home/$USER/mydevel/terrama2/codebase/webmonitor/
 npm install
 ```
 
-### Running grunt
+### Grunt
 
 ```bash
 cd /home/$USER/mydevel/terrama2/codebase/webmonitor/
 grunt
 ```
 
-### Copying configuration files
+## Arquivos de configuração
 
 ```bash
 cd /home/$USER/mydevel/terrama2/codebase/webmonitor/config
 cp -r sample_instances instances/
-```
-
-## Installing Geoserver
-
-```bash
-cd /home/${USER}
-wget -c https://ufpr.dl.sourceforge.net/project/geoserver/GeoServer/2.12.5/geoserver-2.12.5-bin.zip
-unzip geoserver-2.12.5-bin.zip
-rm -f geoserver-2.12.5-bin.zip
 ```
