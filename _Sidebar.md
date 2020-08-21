@@ -4,3 +4,4 @@
   * [**Usando instalador**](https://github.com/TerraMA2/terrama2/wiki/Instalador)
   * [**Via Docker**](https://github.com/TerraMA2/terrama2/wiki/Instala%C3%A7%C3%A3o-via-Docker)
   * [**Produção**](https://github.com/TerraMA2/terrama2/wiki/Instala%C3%A7%C3%A3o-via-Docker)
+  * [**Instruções-de-build-Ubuntu-16.04**](https://github.com/TerraMA2/terrama2/wiki/Instru%C3%A7%C3%B5es-de-build-Ubuntu-16.04)
