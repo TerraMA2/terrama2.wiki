@@ -1,6 +1,6 @@
 # Instalação utilizando o instalador do TerraMA²
 
-Para instalar o TerraMA² usando o instalador siga os passos a seguir:
+Para instalar o TerraMA² usando o instalador siga os passos a seguir.
 
 ## Download
 
