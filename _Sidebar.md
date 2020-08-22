@@ -1,4 +1,4 @@
-* [**Home**](https://github.com/TerraMA2/terrama2/wiki/Home)
+* [**Home**](https://github.com/TerraMA2/terrama2/wiki/TerraMA²)
 * [**Instalação**](https://github.com/TerraMA2/terrama2/wiki/Instala%C3%A7%C3%A3o)
   * [**Manual**](https://github.com/TerraMA2/terrama2/wiki/Instala%C3%A7%C3%A3o-manual)
   * [**Usando instalador**](https://github.com/TerraMA2/terrama2/wiki/Instalador)
