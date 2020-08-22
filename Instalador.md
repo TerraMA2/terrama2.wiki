@@ -8,7 +8,7 @@ Faça o download do instalador através desse [link](http://www.terrama2.dpi.inp
 
 ## Extração dos arquivos de instalação
 
-Extraia os arquivos pela interface do Ubuntu ou pelo comando a seguir:
+Extraia os arquivos pela interface do Ubuntu ou pelo comando a seguir.
 
 ```bash
 tar xf terrama2-4.1.0-ubuntu-16.04.tar.gz
