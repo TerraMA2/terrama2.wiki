@@ -65,7 +65,7 @@ rm -f geoserver-2.12.5-bin.zip
 
 ## Terralib 5.4.5
 
-[Passos para instalação da Terralib](https://github.com/TerraMA2/terrama2/wiki/Build-instructions#build-da-terralib).
+[Passos para instalação da Terralib](https://github.com/TerraMA2/terrama2/wiki/Build-manual#build-da-terralib).
 
 # Diretórios
 
