@@ -9,6 +9,7 @@ wget http://www.terrama2.dpi.inpe.br/pub/downloads/terralib-5.4.5-ubuntu-16.04.t
 tar -xvzf terralib-5.4.5-ubuntu-16.04.tar.gz
 ./install.sh
 
+### PostgreSQL
 
 ```bash
 sudo touch /etc/apt/sources.list.d/pgdg.list
@@ -19,7 +20,7 @@ sudo apt-get install -y postgresql-11-postgis-2.5 postgis postgresql-server-dev-
 ```
 
 ```bash
-sudo apt-get install -y curl
+
 ```
 
 ```bash
