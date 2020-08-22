@@ -20,6 +20,7 @@ Acesse a pasta extraída e rode o script `install.sh`.
 
 ```bash
 cd terrama2-4.1.0-ubuntu-16.04/
+
 ./install.sh
 ```
 
