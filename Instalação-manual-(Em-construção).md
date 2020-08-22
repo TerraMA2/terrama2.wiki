@@ -16,7 +16,7 @@ sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt/ xenial-pgdg main"
 curl https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
 sudo apt-get update
 sudo apt-get install -y postgresql-11-postgis-2.5 postgis postgresql-server-dev-11 pgadmin4
-
+sudo -u postgres psql -c "ALTER USER postgres WITH PASSWORD 'postgres'"
 ```
 
 ### NodeJS
@@ -29,52 +29,12 @@ sudo apt-get -y install nodejs
 ### Geoserver
 
 ```bash
+sudo apt-get install -y openjdk-8-jdk
 cd /home/${USER}
 wget -c https://ufpr.dl.sourceforge.net/project/geoserver/GeoServer/2.12.5/geoserver-2.12.5-bin.zip
 unzip geoserver-2.12.5-bin.zip
 rm -f geoserver-2.12.5-bin.zip
 ```
-
-
-
-1.1.3 - Instalando PostgreSQL + PostGIS
-
-  Para instalar servidor de banco dados PostgreSQL + PostGIS, digite no terminal as seguintes linhas de comando dependendo da versão do Ubuntu de sua preferência.
-
-Para UBUNTU 16.04:
-# sudo apt-get install postgresql-9.5-postgis-2.2
-
-   Se aparecer a seguinte mensagem: Do you want to continue? [Y/n] (digite Y para continuar)
-
-   Por padrão a instalação do PostgreSQL cria uma conta de usuário com login: postgres, porém sem uma senha definida. A plataforma TerraMA2 requer que esta conta tenha uma senha definida, portanto digite no terminal as seguintes linhas de comando, substituindo <password> pela senha desejada:
-
-# sudo -u postgres psql
-# ALTER USER postgres WITH PASSWORD 'postgres';
-# \q
-
-IMPORTANTE: Não esquecer do Ponto-Virgula ; no comando ALTER acima.
-
-Mais alguns conponentes do PostGIS precisam ser instalados, digite:
-
-# sudo apt-get install postgis
-
-NOTA:  Após a definição da senha do usuário "postgres" ou criação de outra conta com login e senha diferentes, será necessário informar qual login e senha o TerraMA2 vai utilizar. Veja procedimento a seguir.
-Sugerimos a instalação do PgAdmin3  para administração do banco PostgreSql pela interface gráfica. Portanto, digite no terminal a seguinte linha de comando:
-
-# sudo apt-get install pgadmin3
-
-
-Se aparecer a seguinte mensagem: Do you want to continue? [Y/n] (digite Y para continuar)
-
-1.1.4 "Instalando Java, TOMCAT e Geoserver
-   Para a publicação dos dados do TerraMA2 na aplicação Web Instalar o Java 8, Tomcat8  e Geoserver 2.10.3.
-   Para instalar o Java 8 recomendamos utilizar o pacote "default" distribuído pela própria versão do Ubuntu. Digite os comandos:
-
-# sudo apt-get update
-# sudo apt-get install default-jdk
-
-   Edite o arquivo environment  em /etc
-   Use um editor: vi ou gedit
 
 # sudo vi /etc/environment
         OU
