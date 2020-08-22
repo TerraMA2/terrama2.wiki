@@ -1,13 +1,12 @@
 ## Dependências
 
-
-
 ### Terralib
 
-
+```bash
 wget http://www.terrama2.dpi.inpe.br/pub/downloads/terralib-5.4.5-ubuntu-16.04.tar.gz
 tar -xvzf terralib-5.4.5-ubuntu-16.04.tar.gz
 ./install.sh
+```
 
 ### PostgreSQL
 
@@ -17,16 +16,17 @@ sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt/ xenial-pgdg main"
 curl https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
 sudo apt-get update
 sudo apt-get install -y postgresql-11-postgis-2.5 postgis postgresql-server-dev-11 pgadmin4
-```
-
-```bash
 
 ```
 
+### NodeJS
+
 ```bash
+sudo apt-get install -y curl
 curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -
 sudo apt-get -y install nodejs
 ```
+### Geoserver
 
 ```bash
 cd /home/${USER}
