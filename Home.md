@@ -1,4 +1,4 @@
-# TerraMA²
+## TerraMA²
 
 A plataforma computacional TerraMA² foi planejada dentro da linha de produtos de base tecnológica inovadora, no domínio de softwares abertos, com extensivo uso de nossa biblioteca geográfica TerraLib, além de atender uma demanda crescente de aplicações de monitoramento, análise e alerta em áreas como qualidade do ar, qualidade da água, gasodutos, barragens de rejeito em área de mineração, incêndios florestais, movimentos de massa do tipo escorregamentos e corridas de lama, enchentes e estiagens.
 
