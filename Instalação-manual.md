@@ -125,3 +125,5 @@ cd /opt/terrama2/4.1.0/webmonitor/config
 
 sudo cp -a sample_instances instances
 ```
+
+Para obter informações sobre a configuração e utilização do TerraMA² acesse o [guia de uso](https://github.com/TerraMA2/terrama2/wiki/Guia-de-uso).
