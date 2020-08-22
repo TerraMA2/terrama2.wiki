@@ -1,33 +1,40 @@
-## Instalação da Terralib
-
-# tar -xvzf terralib-5.4.5-ubuntu-16.04.tar.gz
-
-Digite o comando:
-#  ./install.sh
+## Dependências
 
 
-        Aguarde pela mensagem "Finished successfully!"
+
+### Terralib
 
 
-NOTA: O Aplicativo TerraView versão 5.4.5 é instalado juntamente com a TerraLib
+wget http://www.terrama2.dpi.inpe.br/pub/downloads/terralib-5.4.5-ubuntu-16.04.tar.gz
+tar -xvzf terralib-5.4.5-ubuntu-16.04.tar.gz
+./install.sh
 
 
-1.1.2 - Instalando NodeJs
-   Para instalar o NodeJs, digite no terminal as seguintes linhas de comando:
+```bash
+sudo touch /etc/apt/sources.list.d/pgdg.list
+sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt/ xenial-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
+curl https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
+sudo apt-get update
+sudo apt-get install -y postgresql-11-postgis-2.5 postgis postgresql-server-dev-11 pgadmin4
+```
 
-# sudo apt-get install -y curl
+```bash
+sudo apt-get install -y curl
+```
+
+```bash
+curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -
+sudo apt-get -y install nodejs
+```
+
+```bash
+cd /home/${USER}
+wget -c https://ufpr.dl.sourceforge.net/project/geoserver/GeoServer/2.12.5/geoserver-2.12.5-bin.zip
+unzip geoserver-2.12.5-bin.zip
+rm -f geoserver-2.12.5-bin.zip
+```
 
 
-# curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -
-
-
-        Aguarde pela mensagem  "Reading package lists... Done"
-
-
-# sudo apt-get install -y nodejs
-
-
-        Aguarde pelo término da instalação
 
 1.1.3 - Instalando PostgreSQL + PostGIS
 
