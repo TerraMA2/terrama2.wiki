@@ -85,3 +85,43 @@ sudo dpkg -i TerraMA2-4.1.0-release-linux-x64-Ubuntu-16.04.deb
 
 sudo apt-get install -f -y
 ```
+
+### Pós instalação
+
+Para finalizar a instalação, é necessário alterar as permissões da pasta onde o TerraMA² foi instalado e instalar as últimas dependências.
+
+```bash
+sudo mkdir /opt/terrama2/4.1.0/webapp/node_modules
+sudo mkdir /opt/terrama2/4.1.0/webcomponents/node_modules
+sudo mkdir /opt/terrama2/4.1.0/webmonitor/node_modules
+
+sudo chmod 755 -R /opt/terrama2/4.1.0
+sudo chown 1000:1000 -R /opt/terrama2/4.1.0
+
+sudo chown -R 1000:1000 "/home/$(id -gn 1000)/.npm"
+sudo chown -R $USER:$(id -gn $USER) /home/$(id -gn 1000)/.config
+
+cd /opt/terrama2/4.1.0/webapp
+
+sudo -u $(id -gn 1000) npm install
+sudo -u $(id -gn 1000) npm run grunt
+
+cd /opt/terrama2/4.1.0/webcomponents
+
+sudo -u $(id -gn 1000) npm install
+sudo -u $(id -gn 1000) npm run grunt
+
+cd /opt/terrama2/4.1.0/webmonitor
+
+sudo -u $(id -gn 1000) npm install
+sudo -u $(id -gn 1000) npm run grunt
+
+cd /opt/terrama2/4.1.0/webapp/config
+
+sudo cp -a db.json.example db.json
+sudo cp -a settings.json.example settings.json
+
+cd /opt/terrama2/4.1.0/webmonitor/config
+
+sudo cp -a sample_instances instances
+```
