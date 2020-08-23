@@ -164,12 +164,20 @@ unzip geoserver-2.12.5-war.zip
 
 Abra o navegador e digite `localhost:8080/manager`. Na janela que abrir, digite o login `tomcat` e Senha `tomcat`. A tela do navegador deverá apresentar a aplicação de gerencia do `Tomcat`.
 
-No campo `WAR file to deploy` procure pelo arquivo `geoserver.war` que foi descompactado pelo comando acima.
+No campo `WAR file to deploy` procure pelo arquivo `geoserver.war` que foi descompactado pelo comando acima, encontrado na pasta `geoserver-2.12.5-war`.
 
-A instalação do `Geoserver` vem configurada com um mínimo de utilização da memória do computador. Como as aplicações da plataforma TerraMA² normalmente demandam muitos dados a serem publicados diariamente, pode ser necessário aumentar os limites de duas variáveis do `Java` (`-Xms` e `-Xmx`). Para alterar essas variáveis, rode os comandos a seguir.
+A instalação do `Geoserver` vem configurada com um mínimo de utilização da memória do computador. Como as aplicações da plataforma TerraMA² normalmente demandam muitos dados a serem publicados diariamente, pode ser necessário aumentar os limites de duas variáveis do `Java` (`-Xms` e `-Xmx`). Para alterar essas variáveis, rode os comandos a seguir:
 
 ```bash
 echo "JAVA_OPTS=\"$JAVA_OPTS -Xms2048m -Xmx4096m -XX:+UseParallelGC\"" | sudo tee -a /etc/environment > /dev/null
+
+source /etc/environment
+```
+
+Caso o Geoserver tenha sido instalado usando o `Web archive` rode também esses comandos:
+
+```
+echo "CATALINA_OPTS=\"$CATALINA_OPTS -server -Xms2048m -Xmx4096m -XX:+UseParallelGC -Duser.timezone=GMT\"" | sudo tee -a /etc/environment > /dev/null
 
 source /etc/environment
 ```
