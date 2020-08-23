@@ -2,11 +2,11 @@ O TerraMA² foi testado na distribuição linux Ubuntu versão 16.04, portanto, 
 
 ## Dependências
 
-Para instalar o TerraMA², primeiro é necessário instalar as dependências a seguir.
+Para instalar o `TerraMA²`, primeiro é necessário instalar as dependências a seguir:
 
 ### Terralib 5.4.5
 
-Para instalar a Terralib é necessário fazer o download do instalador, extrair os arquivos e rodar o script `install.sh`.
+Para instalar a `Terralib` é necessário fazer o download do instalador, extrair os arquivos e rodar o script `install.sh`.
 
 ```bash
 wget http://www.terrama2.dpi.inpe.br/pub/downloads/terralib-5.4.5-ubuntu-16.04.tar.gz
@@ -18,9 +18,9 @@ tar -xvzf terralib-5.4.5-ubuntu-16.04.tar.gz
 
 Aguarde pela mensagem `Finished successfully!`.
 
-### PostgreSQL 11
+### PostgreSQL
 
-Para instalar o `PostgreSQL`, rode os comandos a seguir. 
+A versão do PostgreSQL deve ser 9 ou maior, porém, recomendamos a 11 por ser mais recente. Para instalar, rode os comandos a seguir:
 
 ```bash
 sudo touch /etc/apt/sources.list.d/pgdg.list
@@ -34,7 +34,9 @@ sudo apt-get update
 sudo apt-get install -y postgresql-11-postgis-2.5 postgresql-server-dev-11
 ```
 
-Para a administração do banco de dados `PostgreSql` pela interface gráfica, instale o `PGAdmin` com o seguinte comando.
+Caso queira instalar outra versão, acesse o site do [PostgreSQL](https://www.postgresql.org/download/linux/ubuntu/).
+
+Para a administração do banco de dados `PostgreSQL` pela interface gráfica, instale o `PGAdmin` com o seguinte comando:
 
 ```
 sudo apt-get install -y pgadmin4
@@ -48,9 +50,9 @@ sudo -u postgres psql -c "ALTER USER postgres WITH PASSWORD 'postgres'"
 
 Esse comando atribui a senha `postgres` ao banco de dados.
 
-### NodeJS 8
+### NodeJS
 
-Para instalar o `NodeJS`, rode os comandos a seguir. 
+O `NodeJS` deve estar na versão 8. Para instalar rode os comandos a seguir:
 
 ```bash
 sudo apt-get install -y curl
@@ -162,9 +164,9 @@ Agora faça o download do `Web Archive` no site do [`Geoserver`](http://geoserve
 unzip geoserver-2.12.5-war.zip
 ```
 
-Abra o navegador e digite `localhost:8080/manager`. Na janela que abrir, digite o login `tomcat` e Senha `tomcat`. A tela do navegador deverá apresentar a aplicação de gerencia do `Tomcat`.
+Abra o navegador e digite `localhost:8080/manager`. Na janela que abrir, digite o login `tomcat` e Senha `tomcat`. A tela do navegador deverá apresentar a aplicação de gerencia do `Tomcat`. No campo `WAR file to deploy` procure pelo arquivo `geoserver.war` que foi descompactado pelo comando acima, encontrado na pasta `geoserver-2.12.5-war`.
 
-No campo `WAR file to deploy` procure pelo arquivo `geoserver.war` que foi descompactado pelo comando acima, encontrado na pasta `geoserver-2.12.5-war`.
+**Memória do JAVA**
 
 A instalação do `Geoserver` vem configurada com um mínimo de utilização da memória do computador. Como as aplicações da plataforma TerraMA² normalmente demandam muitos dados a serem publicados diariamente, pode ser necessário aumentar os limites de duas variáveis do `Java` (`-Xms` e `-Xmx`). Para alterar essas variáveis, rode os comandos a seguir:
 
@@ -174,7 +176,7 @@ echo "JAVA_OPTS=\"$JAVA_OPTS -Xms2048m -Xmx4096m -XX:+UseParallelGC\"" | sudo te
 source /etc/environment
 ```
 
-Caso o Geoserver tenha sido instalado usando o `Web archive` rode também esses comandos:
+Caso o `Geoserver` tenha sido instalado usando o `Web archive` rode também esses comandos:
 
 ```
 echo "CATALINA_OPTS=\"$CATALINA_OPTS -server -Xms2048m -Xmx4096m -XX:+UseParallelGC -Duser.timezone=GMT\"" | sudo tee -a /etc/environment > /dev/null
@@ -202,7 +204,7 @@ sudo apt-get install -f -y
 
 ### Pós instalação
 
-Para finalizar a instalação, é necessário alterar as permissões da pasta onde o TerraMA² foi instalado e instalar as últimas dependências.
+Para finalizar a instalação, é necessário alterar as permissões da pasta onde o `TerraMA²` foi instalado e instalar as dependências do `NodeJS`.
 
 ```bash
 sudo mkdir /opt/terrama2/4.1.0/webapp/node_modules
@@ -240,4 +242,4 @@ cd /opt/terrama2/4.1.0/webmonitor/config
 sudo cp -a sample_instances instances
 ```
 
-Para obter informações sobre a configuração e utilização do TerraMA² acesse o [guia de uso](https://github.com/TerraMA2/terrama2/wiki/Guia-de-uso).
+Este manual ensinou a instalar o `TerraMA²` com as configurações padrão. Para obter informações sobre a configuração e utilização da plataforma acesse o [guia de uso](https://github.com/TerraMA2/terrama2/wiki/Guia-de-uso).
