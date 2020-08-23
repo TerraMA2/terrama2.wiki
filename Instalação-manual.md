@@ -68,7 +68,7 @@ Para instalar o `Geoserver`, o `Java` deve ser instalado com o seguinte comando.
 sudo apt-get install -y openjdk-8-jdk
 ```
 
-A instalação do `Geoserver` vem configurada com um mínimo de utilização da memória do computador. Como as aplicações da plataforma TerraMA² normalmente demandam muitos dados a serem publicados diariamente, pode ser necessário aumentar os limites de duas variáveis do `Java`. Para alterar essas variáveis, rode os comandos a seguir.
+A instalação do `Geoserver` vem configurada com um mínimo de utilização da memória do computador. Como as aplicações da plataforma TerraMA² normalmente demandam muitos dados a serem publicados diariamente, pode ser necessário aumentar os limites de duas variáveis do `Java` (`-Xms` e `-Xmx`). Para alterar essas variáveis, rode os comandos a seguir.
 
 ```bash
 echo "JAVA_OPTS=\"$JAVA_OPTS -Xms2048m -Xmx4096m -XX:+UseParallelGC\"" | sudo tee -a /etc/environment > /dev/null
