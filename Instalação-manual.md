@@ -4,9 +4,9 @@ O TerraMA² foi testado na distribuição linux Ubuntu versão 16.04, portanto, 
 
 Para instalar o `TerraMA²`, primeiro é necessário instalar as dependências a seguir:
 
-### Terralib 5.4.5
+### Terralib
 
-Para instalar a `Terralib` é necessário fazer o download do instalador, extrair os arquivos e rodar o script `install.sh`.
+A versão da `Terralib` utilizada é a `5.4.5`. Para instalar é necessário fazer o download do [instalador](http://www.terrama2.dpi.inpe.br/pub/downloads/terralib-5.4.5-ubuntu-16.04.tar.gz), extrair os arquivos e rodar o script `install.sh` localizado na pasta extraída, ou, rodar os comandos a seguir:
 
 ```bash
 wget http://www.terrama2.dpi.inpe.br/pub/downloads/terralib-5.4.5-ubuntu-16.04.tar.gz
