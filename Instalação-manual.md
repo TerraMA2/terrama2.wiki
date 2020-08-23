@@ -70,6 +70,57 @@ sudo apt-get install -y openjdk-8-jdk
 
 O `Geoserver` recomendado para ser utilizado no TerraMA² é o 2.12.5 e pode ser instalado de duas formas. A forma mais rápida é utilizando o binário (`Platform Independent Binary`) encontrado no site do [`Geoserver`](http://geoserver.org/release/2.12.5/). A forma mais recomendada é utilizando o `Web Archive`, também encontrado no site do Geoserver. Seguem os passos para as duas formas de instalação.
 
+**Instalação utilizando o binário**
+
+Para instalar o `Geoserver` utilizando o binário, faça o download do arquivo e descompacte.
+
+```bash
+cd /home/${USER}
+
+wget -c https://ufpr.dl.sourceforge.net/project/geoserver/GeoServer/2.12.5/geoserver-2.12.5-bin.zip
+
+unzip geoserver-2.12.5-bin.zip
+```
+
+**Instalação utilizando o `Web Archive`**
+
+Para essa forma de instalação é necessário instalar o `Tomcat` com o seguinte comando.
+
+```
+sudo apt-get install -y tomcat8 tomcat8-admin
+```
+
+Depois é necessário editar o arquivo `tomcat-users.xml` localizado em `/var/lib/tomcat8/conf`. Para isso, digite os comando abaixo.
+
+```
+cd /var/lib/tomcat8/conf
+
+sudo gedit tomcat-users.xml
+```
+
+Procure o trecho abaixo:
+
+```
+<!--
+<role rolename="tomcat"/>
+<role rolename="role1"/>
+<user username="tomcat" password="tomcat" roles="tomcat"/>
+<user username="both" password="tomcat" roles="tomcat,role1"/>
+<user username="role1" password="tomcat" roles="role1"/>
+-->
+```
+
+E substitua por este trecho:
+
+```
+<role rolename="tomcat"/>
+<role rolename="role1"/>
+<user username="tomcat" password="tomcat" roles="tomcat,manager-gui"/>
+<user username="both" password="tomcat" roles="tomcat,role1"/>
+<user username="role1" password="tomcat" roles="role1"/>
+```
+
+Rode o comando a seguir para reiniciar o tomcat.
 
 
 A instalação do `Geoserver` vem configurada com um mínimo de utilização da memória do computador. Como as aplicações da plataforma TerraMA² normalmente demandam muitos dados a serem publicados diariamente, pode ser necessário aumentar os limites de duas variáveis do `Java` (`-Xms` e `-Xmx`). Para alterar essas variáveis, rode os comandos a seguir.
@@ -78,16 +129,6 @@ A instalação do `Geoserver` vem configurada com um mínimo de utilização da 
 echo "JAVA_OPTS=\"$JAVA_OPTS -Xms2048m -Xmx4096m -XX:+UseParallelGC\"" | sudo tee -a /etc/environment > /dev/null
 
 source /etc/environment
-```
-
-Para instalar o `Geoserver`, é necessário fazer o download do arquivo binário e descompactar.
-
-```bash
-cd /home/${USER}
-
-wget -c https://ufpr.dl.sourceforge.net/project/geoserver/GeoServer/2.12.5/geoserver-2.12.5-bin.zip
-
-unzip geoserver-2.12.5-bin.zip
 ```
 
 ## Instalando TerraMA²
