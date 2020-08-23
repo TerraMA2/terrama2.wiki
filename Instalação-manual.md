@@ -60,13 +60,17 @@ curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -
 sudo apt-get -y install nodejs
 ```
 
-### Geoserver 2.12.5
+### Geoserver
 
-Para instalar o `Geoserver`, o `Java` deve ser instalado com o seguinte comando.
+Antes de instalar o `Geoserver`, é necessária a instalação do `Java 8` com o seguinte comando.
 
 ```bash
 sudo apt-get install -y openjdk-8-jdk
 ```
+
+O `Geoserver` recomendado para ser utilizado no TerraMA² é o 2.12.5 e pode ser instalado de duas formas. A forma mais rápida é utilizando o binário (`Platform Independent Binary`) encontrado no site do [`Geoserver`](http://geoserver.org/release/2.12.5/). A forma mais recomendada é utilizando o `Web Archive`, também encontrado no site do Geoserver. Seguem os passos para as duas formas de instalação.
+
+
 
 A instalação do `Geoserver` vem configurada com um mínimo de utilização da memória do computador. Como as aplicações da plataforma TerraMA² normalmente demandam muitos dados a serem publicados diariamente, pode ser necessário aumentar os limites de duas variáveis do `Java` (`-Xms` e `-Xmx`). Para alterar essas variáveis, rode os comandos a seguir.
 
