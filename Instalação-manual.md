@@ -64,7 +64,7 @@ sudo apt-get -y install nodejs
 
 ### Geoserver
 
-Antes de instalar o `Geoserver`, é necessária a instalação do `Java 8` com o seguinte comando.
+Antes de instalar o `Geoserver`, é necessário a instalação do `Java 8` com o seguinte comando.
 
 ```bash
 sudo apt-get install -y openjdk-8-jdk
