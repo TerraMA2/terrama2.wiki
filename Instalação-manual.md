@@ -180,6 +180,8 @@ Caso o Geoserver tenha sido instalado usando o `Web archive` rode também esses 
 echo "CATALINA_OPTS=\"$CATALINA_OPTS -server -Xms2048m -Xmx4096m -XX:+UseParallelGC -Duser.timezone=GMT\"" | sudo tee -a /etc/environment > /dev/null
 
 source /etc/environment
+
+sudo service tomcat8 restart
 ```
 
 ## Instalando TerraMA²
