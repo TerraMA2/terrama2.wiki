@@ -120,8 +120,51 @@ E substitua por este trecho:
 <user username="role1" password="tomcat" roles="role1"/>
 ```
 
-Rode o comando a seguir para reiniciar o tomcat.
+A seguir, será necessário alterar o limite para arquivos *.war no `Tomcat`, pois o arquivo do `Geoserver` a ser importado ultrapassa o valor padrão. Abra o arquivo `web.xml` que está em `/usr/share/tomcat8-admin/manager/WEB-INF`.
 
+```
+cd /usr/share/tomcat8-admin/manager/WEB-INF
+
+sudo gedit web.xml
+```
+
+Procure pelo trecho abaixo:
+
+```
+<multipart-config>
+    <!-- 50MB max -->
+    <max-file-size>52428800</max-file-size>
+    <max-request-size>52428800</max-request-size>
+    <file-size-threshold>0</file-size-threshold>
+</multipart-config>
+```
+
+E substitua por este trecho:
+
+```
+<multipart-config>
+    <!-- 100MB max -->
+    <max-file-size>104857600</max-file-size>
+    <max-request-size>104857600</max-request-size>
+    <file-size-threshold>0</file-size-threshold>
+</multipart-config>
+```
+
+Rode o comando a seguir para reiniciar o `Tomcat`.
+
+```
+sudo service tomcat8 restart
+```
+
+Agora faça o download do `Web Archive` no site do [`Geoserver`](http://geoserver.org/release/2.12.5/) e descompacte o `zip` com o seguinte comando.
+
+```
+unzip geoserver-2.12.5-war.zip
+```
+
+Abra o navegador e digite `localhost:8080/manager`. Na janela que abrir, digite o login `tomcat` e Senha `tomcat`. A tela do navegador deverá apresentar a aplicação de gerencia do `Tomcat`.
+
+No campo `WAR file to deploy` procure pelo arquivo `geoserver.war` que foi descompactado pelo comando acima.
 
 A instalação do `Geoserver` vem configurada com um mínimo de utilização da memória do computador. Como as aplicações da plataforma TerraMA² normalmente demandam muitos dados a serem publicados diariamente, pode ser necessário aumentar os limites de duas variáveis do `Java` (`-Xms` e `-Xmx`). Para alterar essas variáveis, rode os comandos a seguir.
 
