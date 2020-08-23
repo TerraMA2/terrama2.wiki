@@ -1,3 +1,5 @@
+O TerraMA² foi testado na distribuição linux Ubuntu versão 16.04, portanto, não é garantido o funcionamento em uma distribuição diferente. Caso queira instalar em outra distribuição, siga o [manual de instalação via Docker](https://github.com/TerraMA2/terrama2/wiki/Instala%C3%A7%C3%A3o-via-Docker).
+
 ## Dependências
 
 Para instalar o TerraMA², primeiro é necessário instalar as dependências a seguir.
@@ -14,9 +16,11 @@ tar -xvzf terralib-5.4.5-ubuntu-16.04.tar.gz
 ./install.sh
 ```
 
+Aguarde pela mensagem `Finished successfully!`.
+
 ### PostgreSQL 11
 
-Para instalar o PostgreSQL, rode os comandos a seguir. 
+Para instalar o `PostgreSQL`, rode os comandos a seguir. 
 
 ```bash
 sudo touch /etc/apt/sources.list.d/pgdg.list
@@ -27,14 +31,26 @@ curl https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
 
 sudo apt-get update
 
-sudo apt-get install -y postgresql-11-postgis-2.5 postgis postgresql-server-dev-11 pgadmin4
+sudo apt-get install -y postgresql-11-postgis-2.5 postgresql-server-dev-11
+```
 
+Para a administração do banco de dados `PostgreSql` pela interface gráfica, instale o `PGAdmin` com o seguinte comando.
+
+```
+sudo apt-get install -y pgadmin4
+```
+
+Por padrão a instalação do PostgreSQL cria uma conta de usuário com login: `postgres`, porém, sem uma senha definida. A plataforma TerraMA² requer que esta conta tenha uma senha definida, portanto, digite no terminal o seguinte comando.
+
+```
 sudo -u postgres psql -c "ALTER USER postgres WITH PASSWORD 'postgres'"
 ```
 
+Esse comando atribui a senha `postgres` ao banco de dados.
+
 ### NodeJS 8
 
-Para instalar o NodeJS, rode os comandos a seguir. 
+Para instalar o `NodeJS`, rode os comandos a seguir. 
 
 ```bash
 sudo apt-get install -y curl
@@ -46,13 +62,13 @@ sudo apt-get -y install nodejs
 
 ### Geoserver 2.12.5
 
-Para instalar o Geoserver, o Java deve ser instalado com o seguinte comando.
+Para instalar o `Geoserver`, o `Java` deve ser instalado com o seguinte comando.
 
 ```bash
 sudo apt-get install -y openjdk-8-jdk
 ```
 
-A instalação do Geoserver vem configurada com um mínimo de utilização da memória do computador. Como as aplicações da plataforma TerraMA² normalmente demandam muitos dados a serem publicados diariamente, pode ser necessário aumentar os limites de duas variáveis do Java. Para alterar essas variáveis, rode os comandos a seguir.
+A instalação do `Geoserver` vem configurada com um mínimo de utilização da memória do computador. Como as aplicações da plataforma TerraMA² normalmente demandam muitos dados a serem publicados diariamente, pode ser necessário aumentar os limites de duas variáveis do `Java`. Para alterar essas variáveis, rode os comandos a seguir.
 
 ```bash
 echo "JAVA_OPTS=\"$JAVA_OPTS -Xms2048m -Xmx4096m -XX:+UseParallelGC\"" | sudo tee -a /etc/environment > /dev/null
@@ -60,7 +76,7 @@ echo "JAVA_OPTS=\"$JAVA_OPTS -Xms2048m -Xmx4096m -XX:+UseParallelGC\"" | sudo te
 source /etc/environment
 ```
 
-Para instalar o Geoserver, é necessário fazer o download do arquivo binário e descompactar.
+Para instalar o `Geoserver`, é necessário fazer o download do arquivo binário e descompactar.
 
 ```bash
 cd /home/${USER}
@@ -72,7 +88,7 @@ unzip geoserver-2.12.5-bin.zip
 
 ## Instalando TerraMA²
 
-Para instalar o TerraMA² dois arquivos `.deb` devem ser baixados e depois instalados com os comandos a seguir.
+Para instalar o TerraMA², dois arquivos `.deb` devem ser baixados e depois instalados com os comandos a seguir.
 
 ```bash
 wget http://www.terrama2.dpi.inpe.br/pub/downloads/terrama2-doc-4.1.0.deb
