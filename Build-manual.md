@@ -260,3 +260,9 @@ cd /home/$USER/mydevel/terrama2/codebase/webmonitor/config
 
 cp -r sample_instances instances/
 ```
+
+### Utilização
+
+Para utilizar as aplicações web abra o navegador e digite `http://localhost:36000` para abrir o `Módulo de administração` e `http://localhost:36001` para abrir o `Módulo de monitoramento`. Para abrir o `Geoserver` digite `http://localhost:8080/geoserver`.
+
+Para acessar o `Módulo de administração` é necessário fazer o login. Por padrão o usuário é `admin` e a senha é `admin`. O usuário do `Geoserver` é `admin` e a senha é `geoserver`.
