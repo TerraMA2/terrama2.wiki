@@ -1,0 +1,1 @@
+O TerraMA² é composto por duas aplicações web: administração e monitoramento. 
