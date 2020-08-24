@@ -320,6 +320,8 @@ pm2 start startup.sh --name geoserver -- start
 
 ### Utilização
 
-Para utilizar as aplicações web abra o navegador e digite `http://localhost:36000` para abrir o módulo de administração e `http://localhost:36001` para abrir o módulo de monitoramento. Para abrir o `Geoserver` digite `http://localhost:8080/geoserver`.
+Para utilizar as aplicações web abra o navegador e digite `http://localhost:36000` para abrir o `Módulo de administração` e `http://localhost:36001` para abrir o `Módulo de monitoramento`. Para abrir o `Geoserver` digite `http://localhost:8080/geoserver`.
+
+Para acessar o `Módulo de administração` é necessário fazer o login. Por padrão o usuário é `admin` e a senha é `admin`. O usuário do `Geoserver` é `admin` e a senha é `geoserver`.
 
 Este manual ensinou a instalar o `TerraMA²` com as configurações padrão. Para obter informações sobre a configuração da plataforma acesse o [guia de configuração](https://github.com/TerraMA2/terrama2/wiki/Guia-de-configura%C3%A7%C3%A3o).
