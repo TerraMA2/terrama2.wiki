@@ -166,3 +166,72 @@ O arquivo `user_conf` serve para atribuir configurações iniciais no `Módulo d
     	}
 ]
 ```
+
+## Configurando acesso externo
+
+Para configurar um servidor com acesso externo basta configurar um servidor web, como `Apache` ou `Nginx`, apontando para o IP:porta da aplicação web.
+
+Não se esqueça de alterar a chave `public_uri` do arquivo de configurações do `Módulo de monitoramento` que necessita acessar o `Módulo de administração`.
+
+Além disso, acesse o `Módulo de administração` e vá para página de administração de serviços clicando no link `administração` e depois `serviços` e selecione o serviço `Local View`. Na seção `Maps Server Parameters`, verifique o IP de acesso do GeoServer. Lembre-se de colocar um IP publico de acesso pois o webmonitor realiza requisições no navegador para o GeoServer. Para funcionamento na rede interna, coloque apenas o IP real da maquina do GeoServer com a respectiva porta.
+
+# Exemplo com NGINX
+
+O exemplo a seguir demonstra o servidor NGINX ouvindo na porta "80" no endereço "terrama2.com.br". As instâncias do TerraMA² estão rodando na mesma maquina. Neste caso, o servidor NGINX faz apenas um proxy, passando a requisição para o respectivo serviço. Por exemplo: Ao acessar "http://terrama2.dpi.inpe.br/adm" será redirecionado internamente para o aplicativo Web do TerraMA². Ao acessar "http://terrama2.dpi.inpe.br/monitor", será redirecionado para o webmonitor.
+
+Arquivo: /etc/nginx/site-enabled/default
+
+server {
+  server_name terrama2.com.br;
+  listen 80;
+
+  # WebApp
+  location /adm {
+    proxy_pass http://127.0.0.1:36000;
+
+    include proxy_params;
+  }
+
+  location /adm/socket.io {
+    proxy_pass http://127.0.0.1:36000;
+    include proxy_params;
+
+    # Path rewriting
+    rewrite ^/adm/socket.io/?(.*) /socket.io/$1 break;
+  }
+
+  location /adm/i18n {
+    proxy_pass http://127.0.0.1:36000;
+    include proxy_params;
+
+    # Path rewriting
+    rewrite ^/adm/i18n/?(.*) /i18n/$1 break;
+  }
+
+  # WebMonitor
+  location /monitor {
+    proxy_pass http://127.0.0.1:36001;
+
+    include proxy_params;
+  }
+
+  location /monitor/socket.io {
+    proxy_pass http://127.0.0.1:36001;
+    include proxy_params;
+
+    # Path rewriting
+    rewrite ^/monitor/socket.io/?(.*) /socket.io/$1 break;
+  }
+
+  location /monitor/i18n {
+    proxy_pass http://127.0.0.1:36001;
+    include proxy_params;
+
+    # Path rewriting
+    rewrite ^/monitor/i18n/?(.*) /i18n/$1 break;
+  }
+
+  server_name _;
+}
+
+Repare também que é necessário aplicar uma medida especial para sobrescrita interna de rotas para o "socket.io" e o pacote de tradução.
