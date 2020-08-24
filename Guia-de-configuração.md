@@ -1,1 +1,1 @@
-O TerraMA² é composto por duas aplicações web: administração e monitoramento. 
+Este guia tem o objetivo de ensinar a configurar e iniciar as duas aplicações web que compõem o `TerraMA²`, chamados de `Módulo de administração` e `Módulo de monitoramento`. 
