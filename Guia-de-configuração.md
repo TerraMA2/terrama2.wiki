@@ -36,6 +36,39 @@ Os arquivos são encontrados nas pastas `/opt/terrama2/4.1.1/webapp/config` e `/
 
 ```
 
+- `basePath` - Representa o caminho base da URL do servidor. Altere o valor deste campo quando o `TerraMA²` for disponibilizado sobre um caminho diferente. Exemplo: caso a URL for `http://www.terrama2.dpi.inpe.br/terrama2/admin` o valor deve ser `/terrama2/admin/`;
+
+- `port` - Representa porta de execução do `TerraMA²`. Por padrão, `36000`;
+
+- `defaultFilePathList` - Representa a lista de caminhos base disponíveis para cadastro nos provedores de dados do tipo FILE. Cada caminho representa um diretório base para listagem dos dados. Quando cadastrar um provedor de dados, os diretórios devem estar contidos dentro desse conjunto de caminhos;
+
+- `defaultExecutablePath` - Caminho do executável do `TerraMA²`;
+
+- `defaultExecutableName` - Nome do executável dos serviços do `TerraMA²`;
+
+- `disablePDF` - Desabilitar a geração de PDF;
+
+- `debug` - Informações complementares de debug internamente. Utilizado para a inicialização do serviço do `TerraMA²`;
+
+- `OGR2OGR` - Caminho completo para o executável da ferramenta `ogr2ogr` da `GDAL`;
+
+- `SHP2PGSQL` - Caminho completo para o executável da ferramenta `shp2pgsql` da `GDAL`.
+
+A seção `toolsMenu` define um conjunto de objetos que representam links externos para compor o menu lateral na interface. Em outras palavras, é possível adicionar links de páginas de outros projetos para um rápido acesso. Para isso, é necessário seguir a estrutura abaixo:
+
+- `textEn` - Texto em Inglês;
+
+- `textEs` - Texto em Espanhol;
+
+- `textFr` - Texto em Francês;
+
+- `textPt` - Texto em Português;
+
+- `url` - URL do site;
+
+- `openInNewTab` - Indica se o link deve ser aberto em uma nova aba ou não. Valores aceitos: `true` e `false`.
+
+
 **db.json.json**
 
 ```
@@ -52,24 +85,19 @@ Os arquivos são encontrados nas pastas `/opt/terrama2/4.1.1/webapp/config` e `/
     },
     "logging": false,
     "migrationStorageTableSchema": "public"
-  },
-
-  "development": {
-    "username": "postgres",
-    "password": "postgres",
-    "database": "terrama2",
-    "host": "127.0.0.1",
-    "port": 5432,
-    "dialect": "postgres",
-    "define": {
-      "schema": "terrama2"
-    },
-    "logging": false,
-    "migrationStorageTableSchema": "public"
   }
 }
 
 ```
+- `username` - Nome do usuário do PostgreSQL. O valor padrão é `postgres`;
+- `password` - Senha de acesso escolhida durante a instalação. O valor padrão é `postgres`;
+- `database` - Nome do banco de dados criado na inicialização do `Módulo de administração`. Valor padrão é `terrama2`;
+- `host` - IP do computador onde o banco de dados está instalado. O valor padrão é `127.0.0.1`;
+- `port` - Porta utilizada. O valor padrão é 5432;
+- `dialect`: Indica o banco de dados utilizado. O valor deve ser `postgres`;
+- `schema`: Schema representa um agrupamento das tabelas internas do `TerraMA²`. O valor padrão é `terrama2`;
+- `logging`: Define mostrar ou esconder os logs associados as operações no banco de dados. O valor padrão é `false`;
+- `migrationStorageTableSchema`: Nome do schema utilizado para o armazenamento dos dados gerados. O valor padrão é `public`.
 
 **default.json**
 
@@ -87,6 +115,24 @@ Os arquivos são encontrados nas pastas `/opt/terrama2/4.1.1/webapp/config` e `/
 
 ```
 
+Este arquivo possui duas chaves principais: `webmonitor` e `webadmin`.
+
+**webmonitor**
+
+Possui as configurações do `Módulo de monitoramento`.
+
+- `basePath` - Representa o caminho base da URL do servidor. Altere o valor deste campo quando o `TerraMA²` for disponibilizado sobre um caminho diferente. Exemplo: caso a URL for `http://www.terrama2.dpi.inpe.br/terrama2/monitor` o valor deve ser `/terrama2/monitor/`;
+
+- `port` - Representa porta de execução do `Módulo de monitoramento`. Por padrão, `36001`;
+
+**webadmin**
+
+Possui as configurações do `Módulo de administração`, utilizados para que os dois módulos possam se comunicar.
+
+- `internal_uri` - URL utilizada internamente pelos módulos e deve ser alterada somente se estiver usando o Docker. O valor padrão é `http://127.0.0.1:36000`;
+
+- `public_uri` - URL pública do servidor, exemplo: `http://www.terrama2.dpi.inpe.br/admin`. O valor padrão é `http://127.0.0.1:36000`.
+
 **user_conf.json**
 
 ```
@@ -103,3 +149,100 @@ Os arquivos são encontrados nas pastas `/opt/terrama2/4.1.1/webapp/config` e `/
     "logoFooter": []
 }
 ```
+
+# TerraMA² Webmonitor user preferences
+
+## Default language
+
+**Options**
+
+    pt - Portuguese
+    en - English
+    es - Espanish
+ 
+**Example**
+
+    "language": "pt"
+
+## Default project
+
+**Example**
+
+    "project": "project name"
+    
+## Default latlong
+
+Latitude and longitude to center the map.
+
+**Example**
+
+    "latLong": [-55, -15]
+
+## Default Zoom
+
+Map zoom level.
+
+**Example**
+
+    "zoom": "3"
+
+## Selected layers
+
+Layers to start selected.
+
+**Example**
+
+    "selectedLayers": [
+	    "layer1",
+	    "layer2"
+    ]
+
+## Zoom to layer
+
+Zoom to a specific layer. The layer must be on the selectedLayers list.
+
+**Example**
+
+    zoomToLayer: "layerName"
+
+## Default template
+
+**Options**
+
+    osm - Open Street Maps
+    sentinel - Sentinel
+    gebco - GEBCO
+
+**Example**
+
+    template: "osm"
+
+## Logo
+
+Path of the logo to show on the sidebar header. Image must be placed on the folder "/opt/terrama2/4.1.0/webmonitor/public/images/".
+
+**Example**
+
+    "logo": "terrama2_logo.png"
+
+## Logo link
+
+Link to open on logo click.
+
+**Example**
+
+    "logoLink": "http://www.terrama2.dpi.inpe.br/"
+
+## Logo footer
+
+Logos to show on the sidebar footer. Substitute all the logo, otherwise, keep the four default logos.
+
+**Example**
+
+    "logoFooter": [
+    	{ 
+    		"link": "http://www.inpe.br/",
+    		"path": "inpe.png"
+    	}
+    ]
+
