@@ -191,13 +191,13 @@ sudo service tomcat8 restart
 Para instalar o TerraMA², dois arquivos `.deb` devem ser baixados e depois instalados com os comandos a seguir.
 
 ```bash
-wget http://www.terrama2.dpi.inpe.br/pub/downloads/terrama2-doc-4.1.0.deb
+wget http://www.terrama2.dpi.inpe.br/pub/downloads/terrama2-doc-4.1.1.deb
 
-sudo dpkg -i terrama2-doc-4.1.0.deb
+sudo dpkg -i terrama2-doc-4.1.1.deb
 
-wget http://www.terrama2.dpi.inpe.br/pub/downloads/TerraMA2-4.1.0-release-linux-x64-Ubuntu-16.04.deb
+wget http://www.terrama2.dpi.inpe.br/pub/downloads/TerraMA2-4.1.1-release-linux-x64-Ubuntu-16.04.deb
 
-sudo dpkg -i TerraMA2-4.1.0-release-linux-x64-Ubuntu-16.04.deb
+sudo dpkg -i TerraMA2-4.1.1-release-linux-x64-Ubuntu-16.04.deb
 
 sudo apt-get install -f -y
 ```
@@ -207,37 +207,37 @@ sudo apt-get install -f -y
 Para finalizar a instalação, é necessário alterar as permissões da pasta onde o `TerraMA²` foi instalado e instalar as dependências do `NodeJS`.
 
 ```bash
-sudo mkdir /opt/terrama2/4.1.0/webapp/node_modules
-sudo mkdir /opt/terrama2/4.1.0/webcomponents/node_modules
-sudo mkdir /opt/terrama2/4.1.0/webmonitor/node_modules
+sudo mkdir /opt/terrama2/4.1.1/webapp/node_modules
+sudo mkdir /opt/terrama2/4.1.1/webcomponents/node_modules
+sudo mkdir /opt/terrama2/4.1.1/webmonitor/node_modules
 
-sudo chmod 755 -R /opt/terrama2/4.1.0
-sudo chown 1000:1000 -R /opt/terrama2/4.1.0
+sudo chmod 755 -R /opt/terrama2/4.1.1
+sudo chown 1000:1000 -R /opt/terrama2/4.1.1
 
 sudo chown -R 1000:1000 "/home/$(id -gn 1000)/.npm"
 sudo chown -R $USER:$(id -gn $USER) /home/$(id -gn 1000)/.config
 
-cd /opt/terrama2/4.1.0/webapp
+cd /opt/terrama2/4.1.1/webapp
 
 sudo -u $(id -gn 1000) npm install
 sudo -u $(id -gn 1000) npm run grunt
 
-cd /opt/terrama2/4.1.0/webcomponents
+cd /opt/terrama2/4.1.1/webcomponents
 
 sudo -u $(id -gn 1000) npm install
 sudo -u $(id -gn 1000) npm run grunt
 
-cd /opt/terrama2/4.1.0/webmonitor
+cd /opt/terrama2/4.1.1/webmonitor
 
 sudo -u $(id -gn 1000) npm install
 sudo -u $(id -gn 1000) npm run grunt
 
-cd /opt/terrama2/4.1.0/webapp/config
+cd /opt/terrama2/4.1.1/webapp/config
 
 sudo cp -a db.json.example db.json
 sudo cp -a settings.json.example settings.json
 
-cd /opt/terrama2/4.1.0/webmonitor/config
+cd /opt/terrama2/4.1.1/webmonitor/config
 
 sudo cp -a sample_instances instances
 ```

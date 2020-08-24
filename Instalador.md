@@ -4,14 +4,14 @@ Para instalar o TerraMA² usando o instalador siga os passos a seguir:
 
 ## Download
 
-Faça o download do instalador através desse [link](http://www.terrama2.dpi.inpe.br/pub/downloads/terrama2-4.1.0-ubuntu-16.04.tar.gz).
+Faça o download do instalador através desse [link](http://www.terrama2.dpi.inpe.br/pub/downloads/terrama2-4.1.1-ubuntu-16.04.tar.gz).
 
 ## Extração dos arquivos de instalação
 
 Extraia os arquivos pela interface do Ubuntu ou pelo comando a seguir.
 
 ```bash
-tar xf terrama2-4.1.0-ubuntu-16.04.tar.gz
+tar xf terrama2-4.1.1-ubuntu-16.04.tar.gz
 ```
 
 ## Instalação
@@ -19,7 +19,7 @@ tar xf terrama2-4.1.0-ubuntu-16.04.tar.gz
 Acesse a pasta extraída e rode o script `install.sh`.
 
 ```bash
-cd terrama2-4.1.0-ubuntu-16.04/
+cd terrama2-4.1.1-ubuntu-16.04/
 
 ./install.sh
 ```
