@@ -242,4 +242,4 @@ cd /opt/terrama2/4.1.0/webmonitor/config
 sudo cp -a sample_instances instances
 ```
 
-Este manual ensinou a instalar o `TerraMA²` com as configurações padrão. Para obter informações sobre a configuração e utilização da plataforma acesse o [guia de uso](https://github.com/TerraMA2/terrama2/wiki/Guia-de-uso).
+Este manual ensinou a instalar o `TerraMA²` com as configurações padrão. Para obter informações sobre a configuração e utilização da plataforma acesse o [guia de configuração](https://github.com/TerraMA2/terrama2/wiki/Guia-de-configura%C3%A7%C3%A3o).
