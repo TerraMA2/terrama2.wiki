@@ -28,6 +28,8 @@ O script `install.sh` irá instalar o `TerraMA²` e todas a dependências inclui
 
 Os aplicativos web e o `Geoserver` são iniciados automaticamente com o sistema operacional, utilizando a ferramenta [PM2](https://pm2.keymetrics.io/).
 
-Para roda-los, abra o navegador e digite `http://localhost:36000` para abrir o módulo de administração e `http://localhost:36001` para abrir o módulo de monitoramento.
+Para roda-los, abra o navegador e digite `http://localhost:36000` para abrir o módulo de administração e `http://localhost:36001` para abrir o módulo de monitoramento. Para abrir o `Geoserver` digite `http://localhost:8080/geoserver`.
+
+Para acessar o `Módulo de administração` é necessário fazer o login. Por padrão o usuário é `admin` e a senha é `admin`.
 
 Este manual ensinou a instalar o `TerraMA²` com as configurações padrão. Para obter informações sobre a configuração da plataforma acesse o [guia de configuração](https://github.com/TerraMA2/terrama2/wiki/Guia-de-configura%C3%A7%C3%A3o).
