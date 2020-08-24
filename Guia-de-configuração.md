@@ -150,99 +150,33 @@ Possui as configurações do `Módulo de administração`, utilizados para que o
 }
 ```
 
-# TerraMA² Webmonitor user preferences
+O arquivo `user_conf` serve para atribuir configurações iniciais no `Módulo de monitoramento`.
 
-## Default language
-
-**Options**
-
-    pt - Portuguese
-    en - English
-    es - Espanish
- 
-**Example**
-
-    "language": "pt"
-
-## Default project
-
-**Example**
-
-    "project": "project name"
-    
-## Default latlong
-
-Latitude and longitude to center the map.
-
-**Example**
-
-    "latLong": [-55, -15]
-
-## Default Zoom
-
-Map zoom level.
-
-**Example**
-
-    "zoom": "3"
-
-## Selected layers
-
-Layers to start selected.
-
-**Example**
-
-    "selectedLayers": [
-	    "layer1",
-	    "layer2"
-    ]
-
-## Zoom to layer
-
-Zoom to a specific layer. The layer must be on the selectedLayers list.
-
-**Example**
-
-    zoomToLayer: "layerName"
-
-## Default template
-
-**Options**
-
-    osm - Open Street Maps
-    sentinel - Sentinel
-    gebco - GEBCO
-
-**Example**
-
-    template: "osm"
-
-## Logo
-
-Path of the logo to show on the sidebar header. Image must be placed on the folder "/opt/terrama2/4.1.0/webmonitor/public/images/".
-
-**Example**
-
-    "logo": "terrama2_logo.png"
-
-## Logo link
-
-Link to open on logo click.
-
-**Example**
-
-    "logoLink": "http://www.terrama2.dpi.inpe.br/"
-
-## Logo footer
-
-Logos to show on the sidebar footer. Substitute all the logo, otherwise, keep the four default logos.
-
-**Example**
-
-    "logoFooter": [
+- `language` - Língua padrão. Valores aceitos: `"pt"` para português, `"en"` para inglês e `"es"` para espanhol;
+- `project` - Nome do projeto que deve estar selecionado, caso exista mais de um;
+- `latLong`: Latitude e longitude para utilizados para centralizar o mapa em algum ponto desejado. Os valores devem estar entre colchetes e separados por vírgulas. Exemplo: [-55, -15];
+- `zoom`: Nível de zoom do mapa. Valores aceitos: de "1" a "18" e devem estar entre aspas duplas;
+- `zoomToLayer`: Nome do layer que deve iniciar centralizado no mapa. Esse layer deve estar no `selectedLayers`;
+- `selectedLayers`: Nome dos layers que devem iniciar selecionados. Exemplo: 
+```
+[
+   "layer1",
+   "layer2"
+]
+```;
+- `template`: Nome do layer base do mapa. Valores aceitos: `"osm"` para Open Street Maps, `"sentinel"` para Sentinel e `"gebco"` para GEBCO,
+- `logo`: Nome do logo que aparece no topo da barra lateral. A imagem deve estar na pasta: `/opt/terrama2/4.1.1/webmonitor/public/images/`. Exemplo: "terrama2_logo.png";
+- `logoLink`: "Link que deve ser acessado quando o logo for clicado. Exemplo: `"http://www.terrama2.dpi.inpe.br/"`,
+- `logoFooter`: Logos e links que aparecem na parte debaixo da barra lateral. Exemplo: 
+```
+[
     	{ 
     		"link": "http://www.inpe.br/",
     		"path": "inpe.png"
+    	},
+        { 
+    		"link": "http://www.terrama2.dpi.inpe.br/",
+    		"path": "terrama2.png"
     	}
-    ]
-
+]
+```.
