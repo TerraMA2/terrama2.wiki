@@ -37,37 +37,23 @@ Os arquivos são encontrados nas pastas `/opt/terrama2/4.1.1/webapp/config` e `/
 ```
 
 - `basePath` - Representa o caminho base da URL do servidor. Altere o valor deste campo quando o `TerraMA²` for disponibilizado sobre um caminho diferente. Exemplo: caso a URL for `http://www.terrama2.dpi.inpe.br/terrama2/admin` o valor deve ser `/terrama2/admin/`;
-
 - `port` - Representa porta de execução do `TerraMA²`. Por padrão, `36000`;
-
 - `defaultFilePathList` - Representa a lista de caminhos base disponíveis para cadastro nos provedores de dados do tipo FILE. Cada caminho representa um diretório base para listagem dos dados. Quando cadastrar um provedor de dados, os diretórios devem estar contidos dentro desse conjunto de caminhos;
-
 - `defaultExecutablePath` - Caminho do executável do `TerraMA²`;
-
 - `defaultExecutableName` - Nome do executável dos serviços do `TerraMA²`;
-
 - `disablePDF` - Desabilitar a geração de PDF;
-
 - `debug` - Informações complementares de debug internamente. Utilizado para a inicialização do serviço do `TerraMA²`;
-
 - `OGR2OGR` - Caminho completo para o executável da ferramenta `ogr2ogr` da `GDAL`;
-
 - `SHP2PGSQL` - Caminho completo para o executável da ferramenta `shp2pgsql` da `GDAL`.
 
 A seção `toolsMenu` define um conjunto de objetos que representam links externos para compor o menu lateral na interface. Em outras palavras, é possível adicionar links de páginas de outros projetos para um rápido acesso. Para isso, é necessário seguir a estrutura abaixo:
 
 - `textEn` - Texto em Inglês;
-
 - `textEs` - Texto em Espanhol;
-
 - `textFr` - Texto em Francês;
-
 - `textPt` - Texto em Português;
-
 - `url` - URL do site;
-
 - `openInNewTab` - Indica se o link deve ser aberto em uma nova aba ou não. Valores aceitos: `true` e `false`.
-
 
 **db.json.json**
 
@@ -94,10 +80,10 @@ A seção `toolsMenu` define um conjunto de objetos que representam links extern
 - `database` - Nome do banco de dados criado na inicialização do `Módulo de administração`. Valor padrão é `terrama2`;
 - `host` - IP do computador onde o banco de dados está instalado. O valor padrão é `127.0.0.1`;
 - `port` - Porta utilizada. O valor padrão é 5432;
-- `dialect`: Indica o banco de dados utilizado. O valor deve ser `postgres`;
-- `schema`: Schema representa um agrupamento das tabelas internas do `TerraMA²`. O valor padrão é `terrama2`;
-- `logging`: Define mostrar ou esconder os logs associados as operações no banco de dados. O valor padrão é `false`;
-- `migrationStorageTableSchema`: Nome do schema utilizado para o armazenamento dos dados gerados. O valor padrão é `public`.
+- `dialect` - Indica o banco de dados utilizado. O valor deve ser `postgres`;
+- `schema` - Schema representa um agrupamento das tabelas internas do `TerraMA²`. O valor padrão é `terrama2`;
+- `logging` - Define mostrar ou esconder os logs associados as operações no banco de dados. O valor padrão é `false`;
+- `migrationStorageTableSchema` - Nome do schema utilizado para o armazenamento dos dados gerados. O valor padrão é `public`.
 
 **default.json**
 
@@ -154,20 +140,20 @@ O arquivo `user_conf` serve para atribuir configurações iniciais no `Módulo d
 
 - `language` - Língua padrão. Valores aceitos: `"pt"` para português, `"en"` para inglês e `"es"` para espanhol;
 - `project` - Nome do projeto que deve estar selecionado, caso exista mais de um;
-- `latLong`: Latitude e longitude para utilizados para centralizar o mapa em algum ponto desejado. Os valores devem estar entre colchetes e separados por vírgulas. Exemplo: [-55, -15];
-- `zoom`: Nível de zoom do mapa. Valores aceitos: de "1" a "18" e devem estar entre aspas duplas;
-- `zoomToLayer`: Nome do layer que deve iniciar centralizado no mapa. Esse layer deve estar no `selectedLayers`;
-- `selectedLayers`: Nome dos layers que devem iniciar selecionados. Exemplo: 
+- `latLong` - Latitude e longitude para utilizados para centralizar o mapa em algum ponto desejado. Os valores devem estar entre colchetes e separados por vírgulas. Exemplo: [-55, -15];
+- `zoom` - Nível de zoom do mapa. Valores aceitos: de "1" a "18" e devem estar entre aspas duplas;
+- `zoomToLayer` - Nome do layer que deve iniciar centralizado no mapa. Esse layer deve estar no `selectedLayers`;
+- `selectedLayers` - Nome dos layers que devem iniciar selecionados. Exemplo: 
 ```
 [
    "layer1",
    "layer2"
 ]
 ```
-- `template`: Nome do layer base do mapa. Valores aceitos: `"osm"` para Open Street Maps, `"sentinel"` para Sentinel e `"gebco"` para GEBCO,
-- `logo`: Nome do logo que aparece no topo da barra lateral. A imagem deve estar na pasta: `/opt/terrama2/4.1.1/webmonitor/public/images/`. Exemplo: "terrama2_logo.png";
-- `logoLink`: "Link que deve ser acessado quando o logo for clicado. Exemplo: `"http://www.terrama2.dpi.inpe.br/"`,
-- `logoFooter`: Logos e links que aparecem na parte debaixo da barra lateral. Exemplo: 
+- `template` - Nome do layer base do mapa. Valores aceitos: `"osm"` para Open Street Maps, `"sentinel"` para Sentinel e `"gebco"` para GEBCO,
+- `logo` - Nome do logo que aparece no topo da barra lateral. A imagem deve estar na pasta: `/opt/terrama2/4.1.1/webmonitor/public/images/`. Exemplo: "terrama2_logo.png";
+- `logoLink` - "Link que deve ser acessado quando o logo for clicado. Exemplo: `"http://www.terrama2.dpi.inpe.br/"`,
+- `logoFooter` - Logos e links que aparecem na parte debaixo da barra lateral. Exemplo: 
 ```
 [
     	{ 
