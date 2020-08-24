@@ -1,1 +1,1 @@
-Para a configuração do ambiente de desenvolvimento via script, rode o seguinte [script](http://www.terrama2.dpi.inpe.br/pub/downloads/terrama2-ubuntu-16-04-config.sh). Este script rodará todos os passos do [build manual](https://github.com/TerraMA2/terrama2/wiki/Build-manual).
+Para a configuração do ambiente de desenvolvimento via script, rode o seguinte [script](http://www.terrama2.dpi.inpe.br/pub/downloads/terrama2-ubuntu-16-04-config.sh.tar.gz). Este script rodará todos os passos do [build manual](https://github.com/TerraMA2/terrama2/wiki/Build-manual).
