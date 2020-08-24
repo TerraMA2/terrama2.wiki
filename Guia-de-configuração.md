@@ -169,15 +169,15 @@ O arquivo `user_conf` serve para atribuir configurações iniciais no `Módulo d
 
 ## Configurando acesso externo
 
-Para configurar um servidor com acesso externo basta configurar um servidor web, como `Apache` ou `Nginx`, apontando para o IP:porta da aplicação web.
+Para configurar o `TerraMA²` com acesso externo, basta configurar um servidor web, como `Apache` ou `Nginx`, apontando para o `IP:porta` da aplicação web.
 
-Não se esqueça de alterar a chave `public_uri` do arquivo de configurações do `Módulo de monitoramento` que necessita acessar o `Módulo de administração`.
+Não se esqueça de alterar a chave `public_uri` do arquivo de configurações do `Módulo de monitoramento` que necessita acessar o `Módulo de administração`. A chave `internal_uri` pode continuar com o valor padrão.
 
-Além disso, acesse o `Módulo de administração` e vá para página de administração de serviços clicando no link `administração` e depois `serviços` e selecione o serviço `Local View`. Na seção `Maps Server Parameters`, verifique o IP de acesso do GeoServer. Lembre-se de colocar um IP publico de acesso pois o webmonitor realiza requisições no navegador para o GeoServer. Para funcionamento na rede interna, coloque apenas o IP real da maquina do GeoServer com a respectiva porta.
+Além disso, acesse o `Módulo de administração` e vá para página de administração de serviços clicando no link `administração` do painel lateral e depois `serviços` e selecione o serviço `Local View`. Na seção `Parâmetros do servidor de mapas`, verifique o IP de acesso do `GeoServer`. Lembre-se de colocar um IP publico de acesso pois o `Módulo de monitoramento` realiza requisições no navegador para o `GeoServer`.
 
-# Exemplo com NGINX
+# Nginx
 
-O exemplo a seguir demonstra o servidor NGINX ouvindo na porta "80" no endereço "terrama2.com.br". As instâncias do TerraMA² estão rodando na mesma maquina. Neste caso, o servidor NGINX faz apenas um proxy, passando a requisição para o respectivo serviço. Por exemplo: Ao acessar "http://terrama2.dpi.inpe.br/adm" será redirecionado internamente para o aplicativo Web do TerraMA². Ao acessar "http://terrama2.dpi.inpe.br/monitor", será redirecionado para o webmonitor.
+O exemplo a seguir demonstra o servidor Nginx ouvindo na porta `80` no endereço `www.terrama2.dpi.inpe.br`. As instâncias do `TerraMA²` estão rodando na mesma maquina. Neste caso, o servidor `Nginx` faz apenas um proxy, passando a requisição para o respectivo serviço. Por exemplo: Ao acessar `http://www.terrama2.dpi.inpe.br/adm` será redirecionado internamente para o `Módulo de administração`. Ao acessar `http://terrama2.dpi.inpe.br/monitor`, será redirecionado para o `Módulo de monitoramento`.
 
 Arquivo: /etc/nginx/site-enabled/default
 
@@ -234,4 +234,4 @@ server {
   server_name _;
 }
 
-Repare também que é necessário aplicar uma medida especial para sobrescrita interna de rotas para o "socket.io" e o pacote de tradução.
+Repare também que é necessário aplicar uma medida especial para sobrescrita interna de rotas para o `socket.io` e o pacote de tradução.
