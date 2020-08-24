@@ -204,7 +204,7 @@ sudo apt-get install -f -y
 
 ### Finalizando a instalação
 
-Para finalizar a instalação, é necessário alterar as permissões da pasta onde o `TerraMA²` foi instalado e instalar as dependências do `NodeJS`.
+Para finalizar a instalação, é necessário alterar as permissões da pasta onde o `TerraMA²` foi instalado, instalar as dependências do `NodeJS` e criar os arquivos de configuração. Para isso, rode os comandos a seguir:
 
 ```bash
 sudo mkdir /opt/terrama2/4.1.1/webapp/node_modules
@@ -222,6 +222,10 @@ cd /opt/terrama2/4.1.1/webapp
 sudo -u $(id -gn 1000) npm install
 sudo -u $(id -gn 1000) npm run grunt
 
+cd config/
+
+sudo cp -a db.json.example db.json
+sudo cp -a settings.json.example settings.json
 
 cd /opt/terrama2/4.1.1/webcomponents
 
@@ -233,9 +237,7 @@ cd /opt/terrama2/4.1.1/webmonitor
 sudo -u $(id -gn 1000) npm install
 sudo -u $(id -gn 1000) npm run grunt
 
-
-
-cd /opt/terrama2/4.1.1/webmonitor/config
+cd config/
 
 sudo cp -a sample_instances instances
 ```
@@ -268,8 +270,6 @@ As janelas de terminal devem permanecer abertas enquanto os aplicativos estivere
 
 A segunda forma é utilizando a ferramenta `PM2`. Essa ferramenta permite que os aplicativos web sejam inicializados com o sistema operacional, não sendo necessário abrir os terminais e executar o comando `npm start` manualmente sempre que for usar a plataforma.
 
-Se a instalação do `TerraMA²` foi feita a partir do [instalador](https://github.com/TerraMA2/terrama2/wiki/Instalador), o `PM2` já está instalado e os aplicativos estão rodando.
-
 **Instalação e configuração**
 
 Para instalar e configurar o `PM2` navegue até a pasta `/opt/terrama2/4.1.1/share/terrama2/scripts` e rode o script `config_pm2.sh`.
@@ -295,7 +295,7 @@ sudo pm2 restart NOME_DA_APLICAÇÃO
 Para remover uma aplicação, digite:
 
 ```bash
-pm2 delete geoserver
+pm2 delete NOME_DA_APLICAÇÃO
 ```
 
 No lugar do `NOME_DA_APLICAÇÃO` digite o nome de uma das aplicações web: `webapp` ou `webmonitor`.
