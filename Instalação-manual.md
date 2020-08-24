@@ -42,7 +42,7 @@ Para a administração do banco de dados `PostgreSQL` pela interface gráfica, i
 sudo apt-get install -y pgadmin4
 ```
 
-Por padrão a instalação do PostgreSQL cria uma conta de usuário com login: `postgres`, porém, sem uma senha definida. A plataforma TerraMA² requer que esta conta tenha uma senha definida, portanto, digite no terminal o seguinte comando.
+Por padrão, a instalação do PostgreSQL cria uma conta de usuário com login `postgres`, porém, sem uma senha definida. A plataforma `TerraMA²` requer que esta conta tenha uma senha definida, portanto, digite no terminal o seguinte comando:
 
 ```
 sudo -u postgres psql -c "ALTER USER postgres WITH PASSWORD 'postgres'"
@@ -64,13 +64,13 @@ sudo apt-get -y install nodejs
 
 ### Geoserver
 
-Antes de instalar o `Geoserver`, é necessário a instalação do `Java 8` com o seguinte comando.
+Antes de instalar o `Geoserver`, é necessário a instalação do `Java 8` com o seguinte comando:
 
 ```bash
 sudo apt-get install -y openjdk-8-jdk
 ```
 
-O `Geoserver` recomendado para ser utilizado no TerraMA² é o 2.12.5 e pode ser instalado de duas formas. A forma mais rápida é utilizando o binário (`Platform Independent Binary`) encontrado no site do [`Geoserver`](http://geoserver.org/release/2.12.5/). A forma mais recomendada é utilizando o `Web Archive`, também encontrado no site do Geoserver. Seguem os passos para as duas formas de instalação.
+A versão recomendada para ser utilizado no `TerraMA²` é a `2.12.5` e pode ser instalado de duas formas. A forma mais rápida é utilizando o binário (`Platform Independent Binary`), encontrado no site do [`Geoserver`](http://geoserver.org/release/2.12.5/). A forma mais recomendada é utilizando o `Web Archive`, também encontrado no site. Seguem os passos para as duas formas de instalação:
 
 **Instalação utilizando o binário**
 
@@ -86,13 +86,13 @@ unzip geoserver-2.12.5-bin.zip
 
 **Instalação utilizando o `Web Archive`**
 
-Para essa forma de instalação é necessário instalar o `Tomcat` com o seguinte comando.
+Para essa forma de instalação é necessário instalar o `Tomcat` com o seguinte comando:
 
 ```
 sudo apt-get install -y tomcat8 tomcat8-admin
 ```
 
-Depois é necessário editar o arquivo `tomcat-users.xml` localizado em `/var/lib/tomcat8/conf`. Para isso, digite os comando abaixo.
+Depois é necessário editar o arquivo `tomcat-users.xml` localizado em `/var/lib/tomcat8/conf`. Para isso, digite os comando abaixo:
 
 ```
 cd /var/lib/tomcat8/conf
@@ -122,7 +122,7 @@ E substitua por este trecho:
 <user username="role1" password="tomcat" roles="role1"/>
 ```
 
-A seguir, será necessário alterar o limite para arquivos *.war no `Tomcat`, pois o arquivo do `Geoserver` a ser importado ultrapassa o valor padrão. Abra o arquivo `web.xml` que está em `/usr/share/tomcat8-admin/manager/WEB-INF`.
+A seguir, será necessário alterar o limite para arquivos `.war` no `Tomcat`, pois, o arquivo do `Geoserver` a ser importado ultrapassa o valor padrão. Abra o arquivo `web.xml` que está em `/usr/share/tomcat8-admin/manager/WEB-INF`.
 
 ```
 cd /usr/share/tomcat8-admin/manager/WEB-INF
@@ -164,11 +164,11 @@ Agora faça o download do `Web Archive` no site do [`Geoserver`](http://geoserve
 unzip geoserver-2.12.5-war.zip
 ```
 
-Abra o navegador e digite `localhost:8080/manager`. Na janela que abrir, digite o login `tomcat` e Senha `tomcat`. A tela do navegador deverá apresentar a aplicação de gerencia do `Tomcat`. No campo `WAR file to deploy` procure pelo arquivo `geoserver.war` que foi descompactado pelo comando acima, encontrado na pasta `geoserver-2.12.5-war`.
+Abra o navegador e digite `localhost:8080/manager`. Na janela que abrir, digite o login `tomcat` e a senha `tomcat`. A tela do navegador deverá apresentar a aplicação de gerenciamento do `Tomcat`. No campo `WAR file to deploy` procure pelo arquivo `geoserver.war` que foi descompactado pelo comando acima, encontrado na pasta `geoserver-2.12.5-war`.
 
 **Memória do JAVA**
 
-A instalação do `Geoserver` vem configurada com um mínimo de utilização da memória do computador. Como as aplicações da plataforma TerraMA² normalmente demandam muitos dados a serem publicados diariamente, pode ser necessário aumentar os limites de duas variáveis do `Java` (`-Xms` e `-Xmx`). Para alterar essas variáveis, rode os comandos a seguir:
+A instalação do `Geoserver` vem configurada com um mínimo de utilização da memória do computador. Como as aplicações da plataforma `TerraMA²` normalmente demandam muitos dados a serem publicados diariamente, pode ser necessário aumentar os limites de duas variáveis do `Java` (`-Xms` e `-Xmx`). Para alterar essas variáveis, rode os comandos a seguir:
 
 ```bash
 echo "JAVA_OPTS=\"$JAVA_OPTS -Xms2048m -Xmx4096m -XX:+UseParallelGC\"" | sudo tee -a /etc/environment > /dev/null
@@ -188,7 +188,7 @@ sudo service tomcat8 restart
 
 ## Instalando TerraMA²
 
-Para instalar o TerraMA², dois arquivos `.deb` devem ser baixados e depois instalados com os comandos a seguir.
+Para instalar o TerraMA², dois arquivos `.deb` devem ser baixados e depois instalados com os comandos a seguir:
 
 ```bash
 wget http://www.terrama2.dpi.inpe.br/pub/downloads/terrama2-doc-4.1.1.deb
@@ -222,6 +222,7 @@ cd /opt/terrama2/4.1.1/webapp
 sudo -u $(id -gn 1000) npm install
 sudo -u $(id -gn 1000) npm run grunt
 
+
 cd /opt/terrama2/4.1.1/webcomponents
 
 sudo -u $(id -gn 1000) npm install
@@ -232,10 +233,7 @@ cd /opt/terrama2/4.1.1/webmonitor
 sudo -u $(id -gn 1000) npm install
 sudo -u $(id -gn 1000) npm run grunt
 
-cd /opt/terrama2/4.1.1/webapp/config
 
-sudo cp -a db.json.example db.json
-sudo cp -a settings.json.example settings.json
 
 cd /opt/terrama2/4.1.1/webmonitor/config
 
