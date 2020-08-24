@@ -30,4 +30,4 @@ Os aplicativos web e o `Geoserver` são iniciados automaticamente com o sistema 
 
 Para roda-los, abra o navegador e digite `http://localhost:36000` para abrir o módulo de administração e `http://localhost:36001` para abrir o módulo de monitoramento.
 
-Para obter informações sobre a configuração e utilização do TerraMA² acesse o [guia de uso](https://github.com/TerraMA2/terrama2/wiki/Guia-de-uso).
+Para obter informações sobre a configuração e utilização do TerraMA² acesse o [guia de configuração](https://github.com/TerraMA2/terrama2/wiki/Guia-de-configura%C3%A7%C3%A3o).
