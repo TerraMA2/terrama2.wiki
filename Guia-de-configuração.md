@@ -163,7 +163,7 @@ O arquivo `user_conf` serve para atribuir configurações iniciais no `Módulo d
    "layer1",
    "layer2"
 ]
-```;
+```
 - `template`: Nome do layer base do mapa. Valores aceitos: `"osm"` para Open Street Maps, `"sentinel"` para Sentinel e `"gebco"` para GEBCO,
 - `logo`: Nome do logo que aparece no topo da barra lateral. A imagem deve estar na pasta: `/opt/terrama2/4.1.1/webmonitor/public/images/`. Exemplo: "terrama2_logo.png";
 - `logoLink`: "Link que deve ser acessado quando o logo for clicado. Exemplo: `"http://www.terrama2.dpi.inpe.br/"`,
@@ -179,4 +179,4 @@ O arquivo `user_conf` serve para atribuir configurações iniciais no `Módulo d
     		"path": "terrama2.png"
     	}
 ]
-```.
+```
