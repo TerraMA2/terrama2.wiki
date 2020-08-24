@@ -242,4 +242,80 @@ cd /opt/terrama2/4.1.1/webmonitor/config
 sudo cp -a sample_instances instances
 ```
 
-Este manual ensinou a instalar o `TerraMA²` com as configurações padrão. Para obter informações sobre a configuração e utilização da plataforma acesse o [guia de configuração](https://github.com/TerraMA2/terrama2/wiki/Guia-de-configura%C3%A7%C3%A3o).
+## Iniciando o TerraMA²
+
+Existem duas formas de iniciar os aplicativos web do `TerraMA²`. A forma mais simples é utilizando o `npm start`. Basta navegar até a pasta dos aplicativos e rodar o comando.
+
+### Utilizando o `npm start`
+
+Abra o terminal e digite:
+
+```bash
+cd /opt/terrama2/4.1.1/webapp
+
+npm start
+```
+
+Abra outra janela de terminal e digite:
+
+```bash
+cd /opt/terrama2/4.1.1/webmonitor
+
+npm start
+```
+
+As janelas de terminal devem permanecer abertas enquanto os aplicativos estiverem em uso.
+
+### Utilizando o `PM2`
+
+A segunda forma é utilizando a ferramenta `PM2`. Essa ferramenta permite que os aplicativos web sejam inicializados com o sistema operacional, não sendo necessário abrir os terminais e executar o comando `npm start` manualmente sempre que for usar a plataforma.
+
+Se a instalação do `TerraMA²` foi feita a partir do [instalador](https://github.com/TerraMA2/terrama2/wiki/Instalador), o `PM2` já está instalado e os aplicativos estão rodando.
+
+**Instalação e configuração**
+
+Para instalar e configurar o `PM2` navegue até a pasta `/opt/terrama2/4.1.1/share/terrama2/scripts` e rode o script `config_pm2.sh`.
+
+```bash
+cd /opt/terrama2/4.1.1/share/terrama2/scripts
+
+./config_pm2.sh
+```
+
+Esse comando irá configurar as duas aplicações web para iniciar automaticamente com o sistema operacional, utilizando o seguinte comando:
+
+```bash
+pm2 start npm --name NOME_DA_APLICAÇÃO -- start
+```
+
+Para reiniciar uma aplicação, digite:
+
+```bash
+sudo pm2 restart NOME_DA_APLICAÇÃO
+```
+
+Para remover uma aplicação, digite:
+
+```bash
+pm2 delete geoserver
+```
+
+No lugar do `NOME_DA_APLICAÇÃO` digite o nome de uma das aplicações web: `webapp` ou `webmonitor`.
+
+### Iniciando o Geoserver
+
+Caso você tenha instalado o [Geoserver](https://github.com/TerraMA2/terrama2/wiki/Instala%C3%A7%C3%A3o-manual/_edit#geoserver) utilizando o instalador binário, é necessário inicializá-lo. Basta navegar até a pasta onde está instalado e rodar o script `startup.sh`. Seguem os comandos:
+
+```
+cd /home/${USER}/bin
+
+./startup.sh
+```
+
+É possível também usar o `PM2` para iniciar o `Geoserver`. Basta rodar o comando abaixo:
+
+```bash
+pm2 start startup.sh --name geoserver -- start
+```
+
+Este manual ensinou a instalar o `TerraMA²` com as configurações padrão. Para obter informações sobre a configuração da plataforma acesse o [guia de configuração](https://github.com/TerraMA2/terrama2/wiki/Guia-de-configura%C3%A7%C3%A3o).
