@@ -2,9 +2,9 @@ Este guia tem o objetivo de ensinar a configurar e iniciar as duas aplicações 
 
 ## Configuração
 
-Independente da forma de instalação escolhida no [manual de instalação](https://github.com/TerraMA2/terrama2/wiki/Instala%C3%A7%C3%A3o), é possível alterar alguns arquivos de configuração no formato `JSON` encontrados na pasta de instalação do `TerraMA²`. Esses arquivos existem nas duas aplicações web e são criados durante a instalação com as configurações padrão, que são suficientes para que o sistema funcione em uma máquina local.
+Independente da forma de instalação escolhida no [manual de instalação](https://github.com/TerraMA2/terrama2/wiki/Instala%C3%A7%C3%A3o), é possível alterar alguns arquivos de configuração no formato `JSON`, encontrados na pasta de instalação do `TerraMA²`. Esses arquivos existem nas duas aplicações web e são criados durante a instalação com as configurações padrão, que são suficientes para que o sistema funcione em uma máquina local.
 
-Os arquivos são encontrados nos diretórios `/opt/terrama2/4.1.0/webapp/config` e `/opt/terrama2/4.1.0/webmonitor/config/instances`. No primeiro diretório, referente ao `Módulo de administração`, existem  2 arquivos: `settings.json` e `db.json`. No segundo diretório, referente ao `Módulo de monitoramento`, também existem 2 arquivos: `default.json` `user_conf.json`. Caso a forma de instalação escolhida tenha sido [via docker](https://github.com/TerraMA2/terrama2/wiki/Instala%C3%A7%C3%A3o-via-Docker), os arquivos estarão na pasta `conf` dentro da configuração do `Docker`. Segue o conteúdo dos arquivos:
+Os arquivos são encontrados nas pastas `/opt/terrama2/4.1.1/webapp/config` e `/opt/terrama2/4.1.1/webmonitor/config/instances`. Na primeira pasta, referente ao `Módulo de administração`, existem  2 arquivos: `settings.json` e `db.json`. Na segunda pasta, referente ao `Módulo de monitoramento`, também existem 2 arquivos: `default.json` e `user_conf.json`. Caso a forma de instalação escolhida tenha sido [via docker](https://github.com/TerraMA2/terrama2/wiki/Instala%C3%A7%C3%A3o-via-Docker), os arquivos estarão na pasta `conf` junto aos arquivos de configuração do `Docker`. Segue o conteúdo dos arquivos:
 
 **settings.json**
 
