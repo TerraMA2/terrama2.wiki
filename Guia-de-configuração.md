@@ -167,7 +167,7 @@ O arquivo `user_conf` serve para atribuir configurações iniciais no `Módulo d
 ]
 ```
 
-## Configurando acesso externo
+### Configurando acesso externo
 
 Para configurar o `TerraMA²` com acesso externo, basta configurar um servidor web, como `Apache` ou `Nginx`, apontando para o `IP:porta` da aplicação web.
 
@@ -175,7 +175,7 @@ Não se esqueça de alterar a chave `public_uri` do arquivo de configurações d
 
 Além disso, acesse o `Módulo de administração` e vá para página de administração de serviços clicando no link `administração` do painel lateral e depois `serviços` e selecione o serviço `Local View`. Na seção `Parâmetros do servidor de mapas`, verifique o IP de acesso do `GeoServer`. Lembre-se de colocar um IP publico (exemplo: `http://www.terrama2.dpi.inpe.br/geoserver`) de acesso pois o `Módulo de monitoramento` realiza requisições no navegador para o `GeoServer`.
 
-# Nginx
+### Nginx
 
 O exemplo a seguir demonstra o servidor `Nginx` ouvindo na porta `80` no endereço `www.terrama2.dpi.inpe.br`. As instâncias do `TerraMA²` estão rodando na mesma maquina. Neste caso, o servidor `Nginx` faz apenas um proxy, passando a requisição para o respectivo serviço. Por exemplo: Ao acessar `http://www.terrama2.dpi.inpe.br/adm` será redirecionado internamente para o `Módulo de administração`. Ao acessar `http://terrama2.dpi.inpe.br/monitor`, será redirecionado para o `Módulo de monitoramento`.
 
