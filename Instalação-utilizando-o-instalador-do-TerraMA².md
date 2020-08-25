@@ -1,3 +1,9 @@
+## Sumário
+
+- [Download](https://github.com/TerraMA2/terrama2/wiki/Instala%C3%A7%C3%A3o-utilizando-o-instalador-do-TerraMA%C2%B2/_edit#download)
+- [Extração dos arquivos](https://github.com/TerraMA2/terrama2/wiki/Instala%C3%A7%C3%A3o-utilizando-o-instalador-do-TerraMA%C2%B2/_edit#extra%C3%A7%C3%A3o-dos-arquivos-de-instala%C3%A7%C3%A3o)
+- [Instalação](https://github.com/TerraMA2/terrama2/wiki/Instala%C3%A7%C3%A3o-utilizando-o-instalador-do-TerraMA%C2%B2/_edit#instala%C3%A7%C3%A3o)
+
 Para instalar o TerraMA² usando o instalador siga os passos a seguir:
 
 ## Download
