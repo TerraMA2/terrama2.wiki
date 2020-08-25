@@ -43,7 +43,7 @@ git clone https://github.com/terrama2/docker.git
 
 ### Arquivo de variáveis de ambiente
 
-O arquivo `.env` contém variáveis configuráveis usadas em todos os scripts e nos arquivos `Dockerfile` e `docker-compose.yml`. Na mesma pasta existe um arquivo de exemplo chamado `.env.example` com os valores padrão, que pode ser utilizado para criar o `.env`.
+O arquivo `.env` contém variáveis configuráveis usadas em todos os scripts e nos arquivos `Dockerfile` e `docker-compose.yml`. Na mesma pasta existe um arquivo de exemplo chamado `.env.example` com os valores padrão, que pode ser utilizado para criar o `.env`. Para usar o `TerraMA²`, os valores padrão serão suficientes.
 
 - `TERRAMA2_PROJECT_NAME` - Nome do projeto usado como parametro do comando `docker-compose`;
 - `TERRAMA2_DOCKER_REGISTRY` - Nome do `registry` no `Docker Hub`;
@@ -60,7 +60,9 @@ O arquivo `.env` contém variáveis configuráveis usadas em todos os scripts e 
 - `TERRAMA2_BASE_PATH` - URL base da aplicação, localizada depois do DNS (o padrão é '/');
 - `POSTGRES_DATABASE` - Nome do banco de dados;
 - `BACKUP_DIR` - Diretório utilizado para armazenar os arquivos de backup;
-- `PUBLIC_URI` - DNS do servidor incluindo o protocolo e URL base.
+- `PUBLIC_URI` - DNS do servidor incluindo o protocolo e URL base;
+- `WEBMONITOR_BASE_PATH` - URL base do `Módulo de monitoramento`. Exemplo: `/monitor`;
+- `WEBAPP_BASE_PATH` - URL base do `Módulo de administração`. Exemplo: `/adm`.
 
 ## Uso
 
