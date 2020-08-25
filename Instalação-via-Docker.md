@@ -29,17 +29,17 @@ git clone https://github.com/terrama2/docker.git
 
 ### Scripts
 
-- `backup.sh` - Saves a backup of the Geoserver, database and SatAlertas documents on the folder configured on the `.env` file;
-- `build-images.sh` - Build the images for TerraMA² project;
-- `build-images-satalertas.sh` - Build the images for SatAlertas project;
-- `configure.sh` - Generates the TerraMA² configuration files (running `configure-version.sh` script) and containers, including the Geoserver;
-- `configure-version.sh` - Generate configuration files of the projects, `Dockerfiles` and `docker-compose.yml` files using the `.env` variables;
-- `create-postgres.sh` - Generates PostgreSQL container;
-- `deploy-terrama2.sh` - Updates TerraMA² images;
-- `deploy-satalertas.sh` - Updates SatAlertas images;
-- `push-satalertas.sh` - Pushes the SatAlertas images to the DockerHub;
-- `push-terrama2.sh` - Pushes the TerraMA² images to the DockerHub;
-- `restore.sh` - Restores the backup generated with the `backup.sh` script.
+- `backup.sh` - Gera um backup do `Geoserver`, banco de dados e dos documentos gerados pelo aplicativo `SatAlertas`, na pasta configurada no arquivo `.env`;
+- `build-images.sh` - Gera as imagens do `TerraMA²`;
+- `build-images-satalertas.sh` - Gera as imagens do `SatAlertas`;
+- `configure.sh` - Gera os arquivos de configuração (rodando o script `configure-version.sh`) e os containers, incluindo o `Geoserver`;
+- `configure-version.sh` - Gera os arquivos de configuração dos projetos, `Dockerfiles` e `docker-compose.yml` usando as variáveis do arquivo `.env`;
+- `create-postgres.sh` - Gera o container do `PostgreSQL`;
+- `deploy-terrama2.sh` - Atualiza as imagens do `TerraMA²`;
+- `deploy-satalertas.sh` - Atualiza as imagens do `SatAlertas`;
+- `push-satalertas.sh` - Roda `docker push` nas imagens do `SatAlertas` para o `DockerHub`;
+- `push-terrama2.sh` - Roda `docker push` nas imagens do `TerraMA²` para o `DockerHub`;
+- `restore.sh` - Restaura o backup gerado pelo script `backup.sh`.
 
 ### Arquivo de variáveis de ambiente
 
