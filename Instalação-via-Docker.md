@@ -116,7 +116,7 @@ Para acessar o `Módulo de administração` é necessário fazer o login. Por pa
 
 ### Configuração dos Serviços
 
-Os serviços devem ser configurados no `Módulo de administração` para funcionarem corretamente. Abra a página de serviços localizada no link `Administração` do painel lateral e edite as configurações de todos desmarcando a opção `Serviço local` e depois insira o nome do container no campo `Endereço`, conforme descrito a seguir:
+Os serviços devem ser configurados no `Módulo de administração` para funcionarem corretamente. Abra a página de serviços localizada no link `Administração` do painel lateral e edite as configurações de todos desmarcando a opção `Serviço local`, depois digite o valor `22` no campo `Porta` e então insira o nome do container no campo `Endereço`, conforme descrito a seguir:
 
 - Para o serviço `Local Alert` o nome do container é `terrama2_alert_1`;
 - Para o serviço `Local Analysis` o nome do container é `terrama2_analysis_1`;
@@ -131,8 +131,6 @@ Para ver o nome dos container criados, rode o comando:
 ```bash
 sudo docker ps
 ```
-
-Depois insira o valor 22 no campo `Porta`.
 
 No serviço `Local View`, a url do `Geoserver` deve ser configurada no trecho `Parâmetros do servidor de mapas` no campo endereço. A URL deve conter o nome do container. Exemplo: `http://terrama2_geoserver/geoserver`.
 
