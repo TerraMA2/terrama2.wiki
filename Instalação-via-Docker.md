@@ -74,7 +74,7 @@ Para criar o container do `PostgreSQL`, rode:
 ./create-postgres.sh
 ```
 
-Para alterar a senha do `PostgreSQL`, acesse o container:
+A senha padrão do `PostgreSQL` é `postgres`. Para altera-la, acesse o container:
 
 ```bash
 sudo docker exec -it  terrama2_pg bash
@@ -86,7 +86,7 @@ E depois rode o seguinte comando, substituindo a palavra `SENHA` pela senha dese
 psql -U postgres -c "ALTER USER postgres WITH PASSWORD 'SENHA'"
 ```
 
-Não se esqueça de alterar a senha no arquivo de configuração do banco de dados.
+Não se esqueça de alterar a senha no arquivo de configuração do banco de dados, conforme descrito no [guia de configuração](https://github.com/TerraMA2/terrama2/wiki/Guia-de-configura%C3%A7%C3%A3o).
 
 ### Geoserver
 
@@ -100,106 +100,9 @@ Para criar os containers, rode o script `./configure.sh`:
 ./configure.sh
 ```
 
+## Rodando o TerraMA² localhost
 
-
-Create a volume `terrama2_shared_vol`:
-
-```bash
-docker volume create terrama2_shared_vol
-```
-
-### GeoServer
-
-If you don't have a running version of GeoServer or you want to try an experimental version, you can use the built-in TerraMA² GeoServer image.
-
-Create a new volume to store the GeoServer data files:
-
-```bash
-docker volume create terrama2_geoserver_vol
-```
-
-Pull the GeoServer image and run a new container named `terrama2_geoserver`:
-
-```bash
-docker run -d \
-           --restart unless-stopped --name terrama2_geoserver \
-           -p 127.0.0.1:8080:8080 \
-           -e "GEOSERVER_URL=/geoserver" \
-           -e "GEOSERVER_DATA_DIR=/opt/geoserver/data_dir" \
-           -v terrama2_data_vol:/data \
-           -v terrama2_shared_vol:/shared-data \
-           -v terrama2_geoserver_vol:/opt/geoserver/data_dir \
-           -v ${PWD}/conf/terrama2_geoserver_setenv.sh:/usr/local/tomcat/bin/setenv.sh \
-           terrama2/geoserver:2.12
-```
-
-The above command will link the host address `127.0.0.1` on port `8080` to the container port `8080` and it will run the container as a daemon in background. You can try the following address in your browser: [http://localhost:8080/geoserver](http://localhost:8080/geoserver).
-
-### PostgreSQL + PostGIS
-
-If you don't have a running version of PostgreSQL with the PostGIS extension or you want to try an experimental version, you can use the image prepared by `mdillon/postgis`.
-
-Create a new volume to store the PostgreSQL data files:
-
-```bash
-docker volume create terrama2_pg_vol
-```
-
-Pull the PostgreSQL image and run a new container named `terrama2_pg`:
-
-```bash
-docker run -d \
-           --restart unless-stopped --name terrama2_pg \
-           -p 127.0.0.1:5433:5432 \
-           -v terrama2_pg_vol:/var/lib/postgresql/data \
-           -e POSTGRES_PASSWORD=mysecretpassword \
-           mdillon/postgis
-```
-
-The above command will link the host address `127.0.0.1` on port `5433` to the container port `5432` and it will run the container as a daemon in background. You can try the following address in psql or pgAdmin:
-
-```bash
-psql -U postgres -p 5433 -h localhost -d postgres
-```
-
-In the above command use the password: `mysecretpassword`.
-
-## Running TerraMA²
-
-In order to link all the pieces of TerraMA², you can create a network named `terrama2_net`:
-
-```bash
-docker network create terrama2_net
-```
-
-If you have installed the GeoServer and PostgreSQL as docker containers, as explained in above sections, link them together:
-
-```bash
-docker network connect terrama2_net terrama2_geoserver
-docker network connect terrama2_net terrama2_pg
-```
-
-Edit the file `conf/terrama2_webapp_db.json` with database credentials.
-
-After that, configure files version properly:
-
-```bash
-./configure-version.sh
-```
-
-This command will generate **conf/terrama2_webapp.json** file. You may edit this file for connection parameters.
-
-Now run the docker-compose in daemon mode:
-
-```bash
-docker-compose -p terrama2 up -d
-```
-
-## Post Installation Tips
-
-### Run TerraMA² localhost
-
-On unix environment, add in the file `/etc/hosts` with following statements:
+Para o `TerraMA²` funcionar corretamente em uma máquina local, primeiro adicione esse trecho no final do arquivo `/etc/hosts`:
 
 ```
 127.0.0.1       terrama2_geoserver
@@ -207,7 +110,9 @@ On unix environment, add in the file `/etc/hosts` with following statements:
 127.0.0.1       terrama2_webmonitor_1
 ```
 
-### Services
+## Serviços
+
+
 
 We must configure service parameters in [`Web Application`](http://127.0.0.1:36000) to associate with respective container.
 On service hosts, unmark the option `Local Service` and then set the respective container name to the service at `Host Address`. For example, in the service `Local Collector`, use address `terrama2_collector_1`. For `Local Analysis`, use `terrama2_analysis_1` and so on.
