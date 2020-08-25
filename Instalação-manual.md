@@ -194,7 +194,7 @@ sudo service tomcat8 restart
 
 ## Instalando TerraMA²
 
-Para instalar o TerraMA², dois arquivos `.deb` devem ser baixados e depois instalados com os comandos a seguir:
+Para instalar o TerraMA², dois arquivos `.deb` devem ser baixados ([terrama2-doc-4.1.1.deb](http://www.terrama2.dpi.inpe.br/pub/downloads/terrama2-doc-4.1.1.deb) e [TerraMA2-4.1.1-release-linux-x64-Ubuntu-16.04.deb](http://www.terrama2.dpi.inpe.br/pub/downloads/TerraMA2-4.1.1-release-linux-x64-Ubuntu-16.04.deb)) e depois instalados com os comandos a seguir:
 
 ```bash
 wget http://www.terrama2.dpi.inpe.br/pub/downloads/terrama2-doc-4.1.1.deb
