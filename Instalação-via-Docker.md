@@ -1,3 +1,10 @@
+## Sumário
+
+- [Dependências](https://github.com/TerraMA2/terrama2/wiki/Instala%C3%A7%C3%A3o-via-Docker#depend%C3%AAncias)
+- [Estrutura de pastas e arquivos](https://github.com/TerraMA2/terrama2/wiki/Instala%C3%A7%C3%A3o-via-Docker#estrutura-de-pastas-e-arquivos)
+- [Uso](https://github.com/TerraMA2/terrama2/wiki/Instala%C3%A7%C3%A3o-via-Docker#uso)
+- [Rodando o TerraMA² em uma máquina local](https://github.com/TerraMA2/terrama2/wiki/Instala%C3%A7%C3%A3o-via-Docker#rodando-o-terrama-em-uma-m%C3%A1quina-local)
+
 ## Dependências
 
 ### Docker e Docker compose
