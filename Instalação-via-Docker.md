@@ -90,7 +90,7 @@ Não se esqueça de alterar a senha no arquivo de configuração do banco de dad
 
 ### Geoserver
 
-O `Geoserver` é gerado junto aos containers do `TerraMA²`, caso não precise do `Geoserver`, comente ou remova o serviço `geoserver` (e o volume) que se encontra no final do arquivo `docker-compose.yml`.
+O `Geoserver` é gerado junto aos containers do `TerraMA²`, caso não precise dele, comente ou remova o serviço `geoserver` (e o volume) que se encontra no final do arquivo `docker-compose.yml`.
 
 ### TerraMA²
 
