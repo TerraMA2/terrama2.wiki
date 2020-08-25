@@ -43,46 +43,64 @@ git clone https://github.com/terrama2/docker.git
 
 ### Arquivo de variáveis de ambiente
 
-The `.env` file contains configurable variables used on all scripts and `docker-compose.yml` files. There's an `.env.example` file on the root folder with the default variable values. 
+O arquivo `.env` contém variáveis configuráveis usadas em todos os scripts e nos arquivos `Dockerfile` e `docker-compose.yml`. Na mesma pasta existe um arquivo de exemplo chamado `.env.example` com os valores padrão, que pode ser utilizado para criar o `.env`.
 
-- `TERRAMA2_PROJECT_NAME` - Name of the project used on Docker Compose project (`-p`) parameter;
-- `TERRAMA2_DOCKER_REGISTRY` - Name of the registry on Docker Hub;
-- `TERRAMA2_TAG` - TerraMA² version;
-- `SATALERTAS_TAG` - SatAlertas version;
-- `TERRAMA2_CONFIG_DIR` - Path of the config folder (located on `./conf`);
-- `TERRAMA2_DATA_DIR` - Name of the data volume;
-- `TERRAMA2_WEBAPP_ADDRESS` - Host and port to access the webapp container;
-- `TERRAMA2_WEBMONITOR_ADDRESS` - Host and port to access the webmonitor container;
-- `TERRAMA2_GEOSERVER_ADDRESS` - Host and port to access the geoserver container;
-- `SATALERTAS_CLIENT_PORT` - Port to access the SatAlertas client container;
-- `SATALERTAS_SERVER_PORT` - Port to access the SatAlertas server container;
-- `TERRAMA2_DNS` - DNS of the server including protocol;
-- `TERRAMA2_BASE_PATH` - Base URL of the application included after the DNS (default is '/');
-- `POSTGRES_DATABASE` - Name of the database;
-- `BACKUP_DIR` - Directory used to store backup files;
-- `PUBLIC_URI` - Server DNS including the protocol (HTTP or HTTPS).
+- `TERRAMA2_PROJECT_NAME` - Nome do projeto usado como parametro do comando `docker-compose`;
+- `TERRAMA2_DOCKER_REGISTRY` - Nome do `registry` no `Docker Hub`;
+- `TERRAMA2_TAG` - Versão do `TerraMA²`;
+- `SATALERTAS_TAG` - Versão do `SatAlertas`;
+- `TERRAMA2_CONFIG_DIR` - Caminho para a pasta de arquivos configuração do `TerraMA²` (por padrão, localizada na pasta `./conf`);
+- `TERRAMA2_DATA_DIR` - Nome do volume de dados;
+- `TERRAMA2_WEBAPP_ADDRESS` - IP e porta para acessar o container do `Módulo de administração`;
+- `TERRAMA2_WEBMONITOR_ADDRESS` - IP e porta para acessar o container do `Módulo de monitoramento`;
+- `TERRAMA2_GEOSERVER_ADDRESS` - IP e porta para acessar o container do `Módulo de monitoramento`;
+- `SATALERTAS_CLIENT_PORT` - Porta para acessar o container cliente do `SatAlertas`;
+- `SATALERTAS_SERVER_PORT` - Porta para acessar o container servidor do `SatAlertas`;
+- `TERRAMA2_DNS` - DNS do servidor incluindo o protocolo;
+- `TERRAMA2_BASE_PATH` - URL base da aplicação, localizada depois do DNS (o padrão é '/');
+- `POSTGRES_DATABASE` - Nome do banco de dados;
+- `BACKUP_DIR` - Diretório utilizado para armazenar os arquivos de backup;
+- `PUBLIC_URI` - DNS do servidor incluindo o protocolo e URL base.
 
 ## Uso
 
-Just configure `.env` file if necessary and run:
-
-```bash
-./configure.sh
-```
+Para gerar os containers, configure o arquivo `.env` se necessário e depois rode os scripts a seguir:
 
 ### PortgreSQL
 
-To build postgresql container, run:
+Para criar o container do `PostgreSQL`, rode:
 
 ```bash
 ./create-postgres.sh
 ```
 
-## Configuração manual
+Para alterar a senha do `PostgreSQL`, acesse o container:
 
-If you want to manually configure, follow the next steps.
+```bash
+sudo docker exec -it  terrama2_pg bash
+```
 
-## Check 3rd-party dependencies
+E depois rode o seguinte comando, substituindo a palavra `SENHA` pela senha desejada:
+
+```bash
+psql -U postgres -c "ALTER USER postgres WITH PASSWORD 'SENHA'"
+```
+
+Não se esqueça de alterar a senha no arquivo de configuração do banco de dados.
+
+### Geoserver
+
+O `Geoserver` é gerado junto aos containers do `TerraMA²`, caso não precise do `Geoserver`, comente ou remova o serviço `geoserver` (e o volume) que se encontra no final do arquivo `docker-compose.yml`.
+
+### TerraMA²
+
+Para criar os containers, rode o script `./configure.sh`:
+
+```bash
+./configure.sh
+```
+
+
 
 Create a volume `terrama2_shared_vol`:
 
