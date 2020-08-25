@@ -100,7 +100,7 @@ Para criar os containers, rode o script `./configure.sh`:
 ./configure.sh
 ```
 
-## Rodando o TerraMA² localhost
+## Rodando o TerraMA² em uma máquina local
 
 Para o `TerraMA²` funcionar corretamente em uma máquina local, primeiro adicione esse trecho no final do arquivo `/etc/hosts`:
 
@@ -110,11 +110,30 @@ Para o `TerraMA²` funcionar corretamente em uma máquina local, primeiro adicio
 127.0.0.1       terrama2_webmonitor_1
 ```
 
-## Serviços
+Para utilizar as aplicações web abra o navegador e digite `http://localhost:36000` para abrir o `Módulo de administração` e `http://localhost:36001` para abrir o `Módulo de monitoramento`. Para abrir o `Geoserver` digite `http://localhost:8080/geoserver`.
 
+Para acessar o `Módulo de administração` é necessário fazer o login. Por padrão o usuário é `admin` e a senha é `admin`. O usuário do `Geoserver` é `admin` e a senha é `geoserver`.
 
+### Configuração dos Serviços
 
-We must configure service parameters in [`Web Application`](http://127.0.0.1:36000) to associate with respective container.
-On service hosts, unmark the option `Local Service` and then set the respective container name to the service at `Host Address`. For example, in the service `Local Collector`, use address `terrama2_collector_1`. For `Local Analysis`, use `terrama2_analysis_1` and so on.
+Os serviços devem ser configurados no `Módulo de administração` para funcionarem corretamente. Abra a página de serviços localizada no link `Administração` do painel lateral e edite as configurações de todos desmarcando a opção `Serviço local` e depois insira o nome do container no campo `Endereço`, conforme descrito a seguir:
 
-When registering `Local View`, make sure that you have configured the directive provided on section `Run TerraMA² localhost` and specify the `Maps Server URL` with `terrama2_geoserver`.
+- Para o serviço `Local Alert` o nome do container é `terrama2_alert_1`;
+- Para o serviço `Local Analysis` o nome do container é `terrama2_analysis_1`;
+- Para o serviço `Local Collector` o nome do container é `terrama2_collector_1`;
+- Para o serviço `Local Interpolator` o nome do container é `terrama2_interpolator_1`;
+- Para o serviço `Local View` o nome do container é `terrama2_view_1`.
+
+O prefixo do nome dos containers seguem o valor da variável `TERRAMA2_PROJECT_NAME` do arquivo `.env`. Caso essa variável tenha sido alterada, o prefixo do nome dos container estarão alterados também.
+
+Para ver o nome dos container criados, rode o comando:
+
+```bash
+sudo docker ps
+```
+
+Depois insira o valor 22 no campo `Porta`.
+
+No serviço `Local View`, a url do `Geoserver` deve ser configurada no trecho `Parâmetros do servidor de mapas` no campo endereço. A URL deve conter o nome do container. Exemplo: `http://terrama2_geoserver/geoserver`.
+
+Este manual ensinou a instalar o `TerraMA²` com as configurações padrão. Para obter informações sobre a configuração da plataforma acesse o [guia de configuração](https://github.com/TerraMA2/terrama2/wiki/Guia-de-configura%C3%A7%C3%A3o).
