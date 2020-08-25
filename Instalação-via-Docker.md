@@ -73,8 +73,7 @@ Para criar o container do `PostgreSQL`, rode:
 ```bash
 ./create-postgres.sh
 ```
-
-A senha padrão do `PostgreSQL` é `postgres`. Para altera-la, acesse o container:
+Esse script cria um container com o `PostgreSQL` instalado na versão 11. A senha padrão do `PostgreSQL` é `postgres`. Para altera-la, acesse o container:
 
 ```bash
 sudo docker exec -it  terrama2_pg bash
@@ -90,7 +89,7 @@ Não se esqueça de alterar a senha no arquivo de configuração do banco de dad
 
 ### Geoserver
 
-O `Geoserver` é gerado junto aos containers do `TerraMA²`, caso não precise dele, comente ou remova o serviço `geoserver` (e o volume) que se encontra no final do arquivo `docker-compose.yml`.
+O `Geoserver` é gerado junto aos containers do `TerraMA²`, caso não precise dele, comente ou remova o serviço `geoserver` (e o volume) que se encontra no final do arquivo `docker-compose.yml`. A versão utilizada é a 2.12.5
 
 ### TerraMA²
 
