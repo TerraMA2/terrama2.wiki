@@ -16,16 +16,16 @@ Faça o clone do repositório com os arquivos de configuração do `Docker`:
 git clone https://github.com/terrama2/docker.git
 ```
 
-## Folder structure and files
+## Estrutura de pastas e arquivos
 
-### Folders
+### Pastas
 
-- `conf` - Folder with all the configuration files of TerraMA² webapp and monitor;
-- `geoserver` - Dockerfile to build the Geoserver image;
-- `satalertas` - Dockerfiles and `docker-compose-yml` for the SatAlertas application;
-- `terrama2` - Dockerfile and scripts to build the terrama2 image;
-- `webapp` - Dockerfile to build the webapp image;
-- `webmonitor` - Dockerfile to build the webmonitor image.
+- `conf` - Pasta com todos os arquivos de configuração das aplicações web;
+- `geoserver` - Dockerfile do `Geoserver`;
+- `satalertas` - Dockerfiles e `docker-compose-yml` da aplicação `SatAlertas`;
+- `terrama2` - Dockerfile e scripts da imagem do `TerraMA²`;
+- `webapp` - Dockerfile da imagem do `Módulo de administração`;
+- `webmonitor` - Dockerfile da imagem do `Módulo de monitoramento`.
 
 ### Scripts
 
@@ -41,7 +41,7 @@ git clone https://github.com/terrama2/docker.git
 - `push-terrama2.sh` - Pushes the TerraMA² images to the DockerHub;
 - `restore.sh` - Restores the backup generated with the `backup.sh` script.
 
-### Environment variables file
+### Arquivo de variáveis de ambiente
 
 The `.env` file contains configurable variables used on all scripts and `docker-compose.yml` files. There's an `.env.example` file on the root folder with the default variable values. 
 
@@ -62,7 +62,7 @@ The `.env` file contains configurable variables used on all scripts and `docker-
 - `BACKUP_DIR` - Directory used to store backup files;
 - `PUBLIC_URI` - Server DNS including the protocol (HTTP or HTTPS).
 
-## Usage
+## Uso
 
 Just configure `.env` file if necessary and run:
 
@@ -78,7 +78,7 @@ To build postgresql container, run:
 ./create-postgres.sh
 ```
 
-## Manually configuration
+## Configuração manual
 
 If you want to manually configure, follow the next steps.
 
