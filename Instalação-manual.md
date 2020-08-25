@@ -1,5 +1,11 @@
 O TerraMA² foi testado na distribuição linux Ubuntu versão 16.04, portanto, não é garantido o funcionamento em uma distribuição diferente. Caso queira instalar em outra distribuição, siga o [manual de instalação via Docker](https://github.com/TerraMA2/terrama2/wiki/Instala%C3%A7%C3%A3o-via-Docker).
 
+## Sumário
+
+- [Dependências](https://github.com/TerraMA2/terrama2/wiki/Instala%C3%A7%C3%A3o-manual/_edit#depend%C3%AAncias)
+- [Instalando o TerraMA²](https://github.com/TerraMA2/terrama2/wiki/Instala%C3%A7%C3%A3o-manual/_edit#instalando-terrama)
+- [Iniciando o TerraMA²](https://github.com/TerraMA2/terrama2/wiki/Instala%C3%A7%C3%A3o-manual/_edit#iniciando-o-terrama)
+
 ## Dependências
 
 Para instalar o `TerraMA²`, primeiro é necessário instalar as dependências a seguir:
