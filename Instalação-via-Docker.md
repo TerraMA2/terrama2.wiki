@@ -177,29 +177,9 @@ Now run the docker-compose in daemon mode:
 docker-compose -p terrama2 up -d
 ```
 
-If you want to check TerraMA² log output:
-
-```bash
-docker-compose -p terrama2 logs --follow
-```
-
-If you want to stop the TerraMA² containers:
-
-```bash
-docker-compose -p terrama2 stop
-```
-
-If you want to remove all the stopped containers:
-
-```bash
-docker-compose -p terrama2 rm
-```
-
 ## Post Installation Tips
 
 ### Run TerraMA² localhost
-
-#### Unix
 
 On unix environment, add in the file `/etc/hosts` with following statements:
 
@@ -215,11 +195,3 @@ We must configure service parameters in [`Web Application`](http://127.0.0.1:360
 On service hosts, unmark the option `Local Service` and then set the respective container name to the service at `Host Address`. For example, in the service `Local Collector`, use address `terrama2_collector_1`. For `Local Analysis`, use `terrama2_analysis_1` and so on.
 
 When registering `Local View`, make sure that you have configured the directive provided on section `Run TerraMA² localhost` and specify the `Maps Server URL` with `terrama2_geoserver`.
-
-## Tips
-
-Launching TerraMA² through docker-composer will name the containers with the suffix `_1`. You can connect to the docker container with:
-
-```bash
-docker exec -it terrama2_webapp_1 bash
-```
