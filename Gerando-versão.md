@@ -1,3 +1,5 @@
+## Fluxo de trabalho
+
 O fluxo de trabalho do repositório do `TerraMA²` consiste de 4 branchs principais:
 
 - **master** - Contém a versão mais estável;
