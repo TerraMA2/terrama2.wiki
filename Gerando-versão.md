@@ -5,7 +5,7 @@ O fluxo de trabalho do repositório do `TerraMA²` consiste de 4 branchs princip
 - **beta** - Contém a versão de testes da nova versão;
 - **final** - Contém a versão final.
 
-Todas as alterações são realizadas na branch `develop`. Quando uma versão nova é lançada, as alterações passam a ser realizadas na branch beta (Exemplo: b1.0.0-beta) enquanto estiver sendo testada. Quando a branch beta estiver estável, a branch final (Exemplo: b1.0.0) é criada e um merge é feito nas branch develop e master. Depois, a branch beta é excluída e uma tag (Exemplo: v1.0.0) é criada.
+Todas as alterações são realizadas na branch `develop`. Quando uma versão nova é lançada, as alterações passam a ser realizadas na branch beta (Ex: b1.0.0-beta) enquanto estiver sendo testada. Quando a branch beta estiver estável, a branch final (Ex: b1.0.0) é criada e um merge é feito nas branch develop e master. Depois, a branch beta é excluída e uma tag (Ex: v1.0.0) é criada.
 
 ## Criando a branch beta
 
