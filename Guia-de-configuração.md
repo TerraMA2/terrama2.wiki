@@ -175,7 +175,7 @@ Além disso, acesse o `Módulo de administração` e vá para página de adminis
 
 ### Nginx
 
-O exemplo a seguir demonstra o servidor `Nginx` ouvindo na porta `80` no endereço `www.terrama2.dpi.inpe.br`. As instâncias do `TerraMA²` estão rodando na mesma maquina. Neste caso, o servidor `Nginx` faz apenas um proxy, passando a requisição para o respectivo serviço. Por exemplo: Ao acessar `http://www.terrama2.dpi.inpe.br/adm` será redirecionado internamente para o `Módulo de administração`. Ao acessar `http://terrama2.dpi.inpe.br/monitor`, será redirecionado para o `Módulo de monitoramento`.
+O exemplo a seguir demonstra o servidor `Nginx` ouvindo na porta `80` no endereço `www.terrama2.dpi.inpe.br`. As instâncias do `TerraMA²` estão rodando na mesma máquina. Neste caso, o servidor `Nginx` faz apenas um proxy, passando a requisição para o respectivo serviço. Por exemplo: Ao acessar `http://www.terrama2.dpi.inpe.br/adm` será redirecionado internamente para o `Módulo de administração`. Ao acessar `http://terrama2.dpi.inpe.br/monitor`, será redirecionado para o `Módulo de monitoramento`.
 
 Para configurar o `Nginx` o arquivo de configuração `/etc/nginx/site-enabled/default` deve ser editado. Segue o exemplo:
 
