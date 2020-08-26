@@ -7,3 +7,4 @@
 * [**Build**](https://github.com/TerraMA2/terrama2/wiki/Build)
   * [**Manual**](https://github.com/TerraMA2/terrama2/wiki/Build-manual)
   * [**Via script**](https://github.com/TerraMA2/terrama2/wiki/Build-via-script)
+  * [**Gerando versão**](https://github.com/TerraMA2/terrama2/wiki/Gerando-vers%C3%A3o)
