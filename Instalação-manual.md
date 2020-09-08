@@ -316,7 +316,7 @@ cd /home/${USER}/bin
 ./startup.sh
 ```
 
-É possível também iniciá-lo com o `PM2, basta rodar o comando abaixo:
+É possível também iniciá-lo com o `PM2`, basta rodar o comando abaixo:
 
 ```bash
 pm2 start startup.sh --name geoserver -- start
