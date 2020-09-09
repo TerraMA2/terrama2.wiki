@@ -2,9 +2,9 @@ O TerraMA² foi testado na distribuição linux Ubuntu versão 16.04, portanto, 
 
 ## Sumário
 
-- [Dependências](https://github.com/TerraMA2/terrama2/wiki/Instala%C3%A7%C3%A3o-manual#depend%C3%AAncias)
-- [Instalando o TerraMA²](https://github.com/TerraMA2/terrama2/wiki/Instala%C3%A7%C3%A3o-manual#instalando-terrama)
-- [Iniciando o TerraMA²](https://github.com/TerraMA2/terrama2/wiki/Instala%C3%A7%C3%A3o-manual#iniciando-o-terrama)
+- [Dependências](https://github.com/TerraMA2/terrama2/wiki/Instala%C3%A7%C3%A3o-manual#depend%C3%AAncias);
+- [Instalando o TerraMA²](https://github.com/TerraMA2/terrama2/wiki/Instala%C3%A7%C3%A3o-manual#instalando-terrama);
+- [Iniciando o TerraMA²](https://github.com/TerraMA2/terrama2/wiki/Instala%C3%A7%C3%A3o-manual#iniciando-o-terrama).
 
 ## Dependências
 
