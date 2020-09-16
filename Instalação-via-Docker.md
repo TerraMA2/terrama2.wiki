@@ -29,22 +29,18 @@ git clone https://github.com/terrama2/docker.git
 
 - `conf` - Pasta com todos os arquivos de configuração das aplicações web;
 - `geoserver` - Dockerfile do `Geoserver`;
-- `satalertas` - Dockerfiles e `docker-compose-yml` da aplicação `SatAlertas`;
 - `terrama2` - Dockerfile e scripts da imagem do `TerraMA²`;
 - `webapp` - Dockerfile da imagem do `Módulo de administração`;
 - `webmonitor` - Dockerfile da imagem do `Módulo de monitoramento`.
 
 ### Scripts
 
-- `backup.sh` - Gera um backup do `Geoserver`, banco de dados e dos documentos gerados pelo aplicativo `SatAlertas`, na pasta configurada no arquivo `.env`;
+- `backup.sh` - Gera um backup do `Geoserver` e banco de dados na pasta configurada no arquivo `.env`;
 - `build-images.sh` - Gera as imagens do `TerraMA²`;
-- `build-images-satalertas.sh` - Gera as imagens do `SatAlertas`;
 - `configure.sh` - Gera os arquivos de configuração (rodando o script `configure-version.sh`) e os containers, incluindo o `Geoserver`;
 - `configure-version.sh` - Gera os arquivos de configuração dos projetos, `Dockerfiles` e `docker-compose.yml` usando as variáveis do arquivo `.env`;
 - `create-postgres.sh` - Gera o container do `PostgreSQL`;
 - `deploy-terrama2.sh` - Atualiza as imagens do `TerraMA²`;
-- `deploy-satalertas.sh` - Atualiza as imagens do `SatAlertas`;
-- `push-satalertas.sh` - Roda `docker push` nas imagens do `SatAlertas` para o `DockerHub`;
 - `push-terrama2.sh` - Roda `docker push` nas imagens do `TerraMA²` para o `DockerHub`;
 - `restore.sh` - Restaura o backup gerado pelo script `backup.sh`.
 
@@ -52,24 +48,23 @@ git clone https://github.com/terrama2/docker.git
 
 O arquivo `.env` contém variáveis configuráveis usadas em todos os scripts e nos arquivos `Dockerfile` e `docker-compose.yml`. Na mesma pasta existe um arquivo de exemplo chamado `.env.example` com os valores padrão, que pode ser utilizado para criar o `.env`. Para usar o `TerraMA²`, os valores padrão serão suficientes.
 
-- `TERRAMA2_PROJECT_NAME` - Nome do projeto usado como parametro do comando `docker-compose`;
+- `COMPOSE_PROJECT_NAME` - Nome do projeto usado como parametro do comando `docker-compose`;
 - `TERRAMA2_DOCKER_REGISTRY` - Nome do `registry` no `Docker Hub`;
 - `TERRAMA2_TAG` - Versão do `TerraMA²`;
-- `SATALERTAS_TAG` - Versão do `SatAlertas`;
 - `TERRAMA2_CONFIG_DIR` - Caminho para a pasta de arquivos configuração do `TerraMA²` (por padrão, localizada na pasta `./conf`);
 - `TERRAMA2_DATA_DIR` - Nome do volume de dados;
 - `TERRAMA2_WEBAPP_ADDRESS` - IP e porta para acessar o container do `Módulo de administração`;
 - `TERRAMA2_WEBMONITOR_ADDRESS` - IP e porta para acessar o container do `Módulo de monitoramento`;
 - `TERRAMA2_GEOSERVER_ADDRESS` - IP e porta para acessar o container do `Módulo de monitoramento`;
-- `SATALERTAS_CLIENT_PORT` - Porta para acessar o container cliente do `SatAlertas`;
-- `SATALERTAS_SERVER_PORT` - Porta para acessar o container servidor do `SatAlertas`;
-- `TERRAMA2_DNS` - DNS do servidor incluindo o protocolo;
+- `TERRAMA2_PROTOCOL` - Protocolo do servidor;
+- `TERRAMA2_DNS` - DNS do servidor;
 - `TERRAMA2_BASE_PATH` - URL base da aplicação, localizada depois do DNS (o padrão é '/');
 - `POSTGRES_DATABASE` - Nome do banco de dados;
 - `BACKUP_DIR` - Diretório utilizado para armazenar os arquivos de backup;
 - `PUBLIC_URI` - DNS do servidor incluindo o protocolo e URL base;
 - `WEBMONITOR_BASE_PATH` - URL base do `Módulo de monitoramento`. Exemplo: `/monitor`;
-- `WEBAPP_BASE_PATH` - URL base do `Módulo de administração`. Exemplo: `/adm`.
+- `WEBAPP_BASE_PATH` - URL base do `Módulo de administração`. Exemplo: `/adm`;
+- `GEOSERVER_PORT` - Porta utilizada pelo Geoserver.
 
 ## Uso
 
