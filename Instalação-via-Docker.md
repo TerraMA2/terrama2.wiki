@@ -68,8 +68,8 @@ O arquivo `.env` contém variáveis configuráveis usadas em todos os scripts e 
 - `POSTGRES_DATABASE` - Nome do banco de dados;
 - `BACKUP_DIR` - Diretório utilizado para armazenar os arquivos de backup;
 - `PUBLIC_URI` - DNS do servidor incluindo o protocolo e URL base;
-- `WEBMONITOR_BASE_PATH` - URL base do `Módulo de monitoramento`. Exemplo: `/monitor`;
-- `WEBAPP_BASE_PATH` - URL base do `Módulo de administração`. Exemplo: `/adm`.
+- `WEBMONITOR_BASE_PATH` - URL base do `Módulo de monitoramento` (sem '/' na frente). Exemplo: `monitor/`;
+- `WEBAPP_BASE_PATH` - URL base do `Módulo de administração` (sem '/' na frente). Exemplo: `adm/`.
 
 ## Uso
 
